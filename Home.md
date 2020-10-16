@@ -162,4 +162,4 @@ confirm 누르면 댓글이 수정되고 detail 창으로 돌아감. cancel 버�
 # UI details
 
 ## Main Page
-
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Main_page_UI.png" width="550" height="500">
