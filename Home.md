@@ -80,15 +80,16 @@ I am a customer who wants to search recipes based on price
       - I clicked the delete recipe button -> reask : really delete?
          - case1: click confirm -> delete the recipe and go to the previous page of detail page.
          - case2: click cancel -> return to detail page.
-10. 레시피 피드백 (코멘트), 삭제 / 수정…
- Actor: 주어진 레시피에 댓글을 작성하고 싶거나, 이미 작성한 댓글을 수정/삭제하고 싶은 사람
- Preconditions: 로그인 함, 레시피 상세 페이지로 들어감, 내가 댓글을 작성했었음(삭제/수정의 경우에만 해당)
- Scenario 1(댓글 작성):
-레시피 detail 페이지에 댓글을 작성하는 text area가 있을 거에요.
-거기에 댓글로 레시피에 대해 하고 싶은 말을 자유롭게 적어봐요.
-text area 옆에 있는 confirm 버튼을 누르면, 댓글이 등록될 거에요.
-confirm 버튼을 누르지 않고 다른 페이지로 이동하면, 작성하고 있었던 댓글은 저장되지 않고 사라져요.
- Scenario 2(댓글 삭제/수정):
+10. Comment on recipe (Add, edit, delete comments)
+ - Actor: Users who want to add a comment, or edit/delete comments already written.
+ - Preconditions: Must be logged in, clicked on article/detail page and has already written comments (for edit and delete).
+ - Scenario 1(writing comments):
+      - Locate the text area of the recipe detail page to write the comment.
+      - Write the comment you want in that text area.
+      - Click on the confirm button to submit your comment.
+      - If you don't click on confirm and redirect to another page, your comment will disappear.
+ - Scenario 2(edit/delete comment):
+
 댓글을 작성하는 text area 아래에는 작성한 코멘트들이 열거되어 있어요. 그 곳에서 니가 작성한 댓글을 찾으세요.
 거기에 댓글을 삭제/수정하는 버튼이 있어요. 누르세요.
 삭제 버튼을 누르면, 진짜로 삭제할 거에요? 라는 alert가 나와요. yes 누르면 삭제됨 / no 누르면 삭제되지 않음. 
