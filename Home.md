@@ -163,3 +163,6 @@ confirm 누르면 댓글이 수정되고 detail 창으로 돌아감. cancel 버�
 
 ## Main Page
 <img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Main_page_UI.png" width="550" height="500">
+
+## Detail Page
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Detail page.PNG" width="500" height="1000">
