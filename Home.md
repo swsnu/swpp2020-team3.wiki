@@ -213,10 +213,16 @@ Our service aims to provide tight-on-budget people who want to make sure that th
 # UI details
 
 ## Main Page
-<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MainPageRedirection.jpg" width="550" height="500">
+![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MainPageRedirection.jpg)
 
 ## Detail Page
-<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/DetailPage_ListPage_Explained.jpg" width="500" height="800">
+![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/DetailPage_ListPage_Explained.jpg)
 
 ## Create Page
 ![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/CreatePageDetails.png)
+
+## MyProfile
+![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MyProfile.png)
+
+## SignUp
+![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/SignUpPage.png)
