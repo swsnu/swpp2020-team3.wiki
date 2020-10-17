@@ -31,7 +31,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
   - Preconditions: The user is already logged in.
   - Scenario: 
     - The user wants to log out. 
-    - Anywhere from where the user can access logged in, the user can click on the logout button on the top to be redirected to the main page, logged out.
+    - Anywhere from where the user can access logged in, the user can click on the logout button on the top to be redirected to the main page, logged out.  
 
 
 3. **Sign Up**
@@ -39,15 +39,15 @@ Our service aims to provide tight-on-budget people who want to make sure that th
   - Preconditions: None.
   - Scenario: 
      - The user wants to sign up. Anywhere from where the user can access without having to log in, the user can click on the sign up button on the top to be redirected to the signup page.
-     - The user inputs its credentials including Name, Id, Password, Email for confirmation. Upon clicking on confirmation, an email will be sent for confirmation. The user will be able to successfully log in once the email has been confirmed. 
-
+     - The user inputs its credentials including Name, Id, Password, Email for confirmation. Upon clicking on confirmation, an email will be sent for confirmation. The user will be able to successfully log in once the email has been confirmed.  
+ 
 
 4. **Mainpage:**
   - Actor: Users
   - Feature: Search, Move between pages
   - Precondition: The user already logged in. After logged in, the page is 
   - Scenario: 
-    1. Logged in, the user would want to search for new recipes, look at recommended recipes and click for more detail, go onto his/her own mypage, go onto the category list...
+    1. Logged in, the user would want to search for new recipes, look at recommended recipes and click for more detail, go onto his/her own mypage, go onto the category list...  
 
 
 5. **Price based search**
@@ -59,7 +59,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     - Upon clicking search, the user is shown a list of recipes that match the conditions above.
   - Acceptance test:
     - Input: "김치찌개", "2000"(원), "7000"(원).
-    - Output: 0 or more recipes that contains "김치찌개" in their title, and whose price is between 2000~7000 원.
+    - Output: 0 or more recipes that contains "김치찌개" in their title, and whose price is between 2000~7000 원.  
 
 
 6. **Get recipe's details**
@@ -72,7 +72,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
   - Exception:
     - If a user is watching a recipe detail page, and the author of the recipe deletes / edits the page, the page must be redirected to a not found page on the next page refresh.
   - Acceptance test:
-    - When the user clicks on an image, or the title of the recipe the user wants to see the details of, the page should be redirected to this detail page.
+    - When the user clicks on an image, or the title of the recipe the user wants to see the details of, the page should be redirected to this detail page.  
 
 
 7. **View a list of recipes after search**
@@ -84,7 +84,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     - I can change the sort method (ex) accuracy, RECIPICK recommendation ranking, Likes, etc
   - Exception:
   - Acceptance test:
-    - Make a script that generates random selections of budget, categories and see if appropriate recipes are well recommended
+    - Make a script that generates random selections of budget, categories and see if appropriate recipes are well recommended  
 
 
 8. **Add a recipe**
@@ -97,7 +97,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
   - Acceptance test: 
   - After the user clicks on “Confirm recipe”, the recipe must be added to the recipe database.
     - Example of recipe: { Name: "김치찌개 라면", Ingredients: ["CU - '김치찌개 라면' - 2000 - 2000", {"CU - '스펨' - 560 - 4000}], Instructions: ["File image", "Text for instructions."], Category: [Korean]}
-    - All the details the user inputted must be saved. (Ex: Title: 김치찌개, Instructions: {...}..., must be saved).
+    - All the details the user inputted must be saved. (Ex: Title: 김치찌개, Instructions: {...}..., must be saved).  
 
 
 9. **Edit, delete a recipe**
@@ -119,7 +119,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     - I changed the comment in the recipe edit page and click the confirm button, it should go to the recipe detail page and the content should be changed to what I put.
     - I clicked the delete recipe button -> reask : really delete?
        - case1: click confirm -> delete the recipe and go to the previous page of detail page.
-       - case2: click cancel -> return to detail page.
+       - case2: click cancel -> return to detail page.  
 
 
 10. **Comment on recipe (Add, edit, delete comments)**
@@ -134,7 +134,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
       - Among the comments, search the comments that you have written. 
       - Click the edit / delete button.
         - When you click on delete, there will be  pop up where you must confirm whether or not you will really delete.
-        - When you click on edit, the comment will become editable. Click on confirm when you are done. You are always in the detail page. If you click on cancel while editing, the changes you made will be gone.
+        - When you click on edit, the comment will become editable. Click on confirm when you are done. You are always in the detail page. If you click on cancel while editing, the changes you made will be gone.  
 
 11. **Like or/and scrap a recipe**
    - Actor: A person who wants to like or scrap the recipe.
@@ -148,7 +148,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
       - The recipe is scraped.
    - Acceptance Test:
       - If I click like button in the recipe detail page -> the number of likes should increase by 1.
-      - If I click scrap button in the recipe detail page -> the number of scraps should increase by 1 -> I should be able to find the scrapped recipe in my page.
+      - If I click scrap button in the recipe detail page -> the number of scraps should increase by 1 -> I should be able to find the scrapped recipe in my page.  
 
 
 12. **Follow a cook**
@@ -159,7 +159,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
       - I’ve found a user who uploads great recipes
       - I want to follow him/her
       - I clicked follow on him.her
-      - Now I get alarms if he/she uploads recipes
+      - Now I get alarms if he/she uploads recipes  
 
 
 13. **Advanced search for category search**
@@ -169,7 +169,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
       - the user would want to get the list of recipes that fit in the categories and include the keyword, price already typed in, or to be typed
    - Exception: 
    - Acceptance test: 
-      - Should get the list of recipes when the user selects categories, enters keyword, price.
+      - Should get the list of recipes when the user selects categories, enters keyword, price.  
 
 
 16. **Add an ingredient when you can't find a certain ingredient in our DB**
@@ -181,14 +181,14 @@ Our service aims to provide tight-on-budget people who want to make sure that th
    - Exceptions:
    - Acceptance test: 
       - After the user added an ingredient, price of the ingredient, both information must be saved for the recipe.
-      - The added information must not be saved on the DB.
+      - The added information must not be saved on the DB.  
 
 
 17. **Calculate the estimated price of the recipe**
    - Actor: User
    - Preconditions: User is logged in, and is writing a recipe. The user already added all the ingredients to the recipe page.
    - Scenario:
-      - The user can see the total price of the recipe at the bottom of the create-recipe page. The price will be calculated based on the ingredients the user previously added on the same page. The ingredients (among with its price) are added periodically from time to time, searched from websites. 
+      - The user can see the total price of the recipe at the bottom of the create-recipe page. The price will be calculated based on the ingredients the user previously added on the same page. The ingredients (among with its price) are added periodically from time to time, searched from websites.   
 
 
 18. **Recommend similar (same ingredients, same category...) to the current recipe**
@@ -197,7 +197,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
    - Scenario: 
       - User is watching the recipe detail page
       - You can see the recommended recipes that include ingredients used in the current recipe you are watching.  
-      - If you have some of the ingredients left after following the recipe you might move on to these recommended recipes 
+      - If you have some of the ingredients left after following the recipe you might move on to these recommended recipes   
 
 
 19. **Add ingredients that you want.**
@@ -207,8 +207,8 @@ Our service aims to provide tight-on-budget people who want to make sure that th
      - The user is writing a recipe, wants to add an ingredient which isn't in our "refrigerator" (database).
      - The user inputs the ingredient by typing in the name, price per unit, price of the whole package of the ingredient.
      - The user clicks on the confirm button to add this ingredient to the ingredient list.
-     - When the user adds an ingredient, this is NOT added to the database (meaning it won't be there even if you search it).
-
+     - When the user adds an ingredient, this is NOT added to the database (meaning it won't be there even if you search it).  
+ 
 
 # UI details
 
