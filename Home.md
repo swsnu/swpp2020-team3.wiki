@@ -216,13 +216,13 @@ Our service aims to provide tight-on-budget people who want to make sure that th
 ![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/TotalRedirection.png)
 
 ## Main Page
-<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MainPageRedirection.jpg" width="500" height="1000">
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MainPageRedirection.jpg" width="500" height="800">
 
 ## Detail Page
-![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/DetailPage_ListPage_Explained.jpg)
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/DetailPage_ListPage_Explained.jpg width="500" height="800">
 
 ## Create Page
-![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/CreatePageDetails.png)
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/CreatePageDetails.png width="500" height="800">
 
 ## MyProfile
-![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MyProfile.png)
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MyProfile.png width="500" height="800">
