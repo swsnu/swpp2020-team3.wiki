@@ -18,17 +18,22 @@ Our service aims to provide tight-on-budget people who want to make sure that th
 # User stories
 
 1. Login
+
 2. Logout
+
 3. Sign Up
+
 4. Mainpage:
 - Actor: Users
 - Feature: Search, Move between pages
 - Precondition: The user already logged in. After logged in, the page is 
 - Scenario: 
     1. Logged in, the user would want to search for new recipes, look at recommended recipes and click for more detail, go onto his/her own mypage, go onto the category list...
+
 5. Price based search
 I am a customer who wants to search recipes based on price
 ⇒ Three search bars
+
 6. Get Recipe's details
    - Actor: User
    - Preconditions: Logged in, shown a list of recipes
@@ -40,6 +45,7 @@ I am a customer who wants to search recipes based on price
       - If a user is watching a recipe detail page, and the author of the recipe deletes / edits the page, the page must be redirected to a not found page on the next page refresh.
    - Acceptance test:
       - When the user clicks on an image, or the title of the recipe the user wants to see the details of, the page should be redirected to this detail page.
+
 7. View a list of recipes after search
    - Actor: User
    - Preconditions : Logged in, clicked the recipe searched button
@@ -50,6 +56,7 @@ I am a customer who wants to search recipes based on price
    - Exception:
    - Acceptance test:
       - Make a script that generates random selections of budget, categories and see if appropriate recipes are well recommended
+
 8. Add a recipe
    - Actor: User
    - Preconditions: Logged in
@@ -60,6 +67,7 @@ I am a customer who wants to search recipes based on price
    - Acceptance test: 
       - After the user clicks on “Confirm recipe”, the recipe must be added to the recipe database.
       - All the details the user inputted must be saved. (Ex: Title: 김치찌개, Instructions: {...}..., must be saved).
+
 9. Edit, delete a recipe
    - Actor: A person who want to edit/delete recipe.
    - Preconditions: Logged in, shown a recipe detail which is made by the person.
@@ -80,6 +88,7 @@ I am a customer who wants to search recipes based on price
       - I clicked the delete recipe button -> reask : really delete?
          - case1: click confirm -> delete the recipe and go to the previous page of detail page.
          - case2: click cancel -> return to detail page.
+
 10. Comment on recipe (Add, edit, delete comments)
  - Actor: Users who want to add a comment, or edit/delete comments already written.
  - Preconditions: Must be logged in, clicked on article/detail page and has already written comments (for edit and delete).
@@ -89,12 +98,11 @@ I am a customer who wants to search recipes based on price
       - Click on the confirm button to submit your comment.
       - If you don't click on confirm and redirect to another page, your comment will disappear.
  - Scenario 2(edit/delete comment):
+      - Among the comments, search the comments that you have written. 
+      - Click the edit / delete button.
+        - When you click on delete, there will be  pop up where you must confirm whether or not you will really delete.
+        - When you click on edit, the comment will become editable. Click on confirm when you are done. You are always in the detail page. If you click on cancel while editing, the changes you made will be gone.
 
-댓글을 작성하는 text area 아래에는 작성한 코멘트들이 열거되어 있어요. 그 곳에서 니가 작성한 댓글을 찾으세요.
-거기에 댓글을 삭제/수정하는 버튼이 있어요. 누르세요.
-삭제 버튼을 누르면, 진짜로 삭제할 거에요? 라는 alert가 나와요. yes 누르면 삭제됨 / no 누르면 삭제되지 않음. 
-수정 버튼을 누르면, text area(또는 prompt)가 뜸. 거기에서 댓글을 수정할 수 있음.
-confirm 누르면 댓글이 수정되고 detail 창으로 돌아감. cancel 버튼을 누르거나 다른 링크로 가면 수정이 취소됨.
 11. Like or/and scrap a recipe
    - Actor: A person who wants to like or scrap the recipe.
    - Preconditions: Logged in, in recipe detail page.
@@ -108,6 +116,7 @@ confirm 누르면 댓글이 수정되고 detail 창으로 돌아감. cancel 버�
    - Acceptance Test:
       - If I click like button in the recipe detail page -> the number of likes should increase by 1.
       - If I click scrap button in the recipe detail page -> the number of scraps should increase by 1 -> I should be able to find the scrapped recipe in my page.
+
 12. Follow a cook
    - Actor: Users
    - Preconditions: I’m logged in, I want to follow this particular user I appreciate
@@ -117,6 +126,7 @@ confirm 누르면 댓글이 수정되고 detail 창으로 돌아감. cancel 버�
       - I want to follow him/her
       - I clicked follow on him.her
       - Now I get alarms if he/she uploads recipes
+
 13. Advanced search for category search
    - Actor: user
    - Preconditions: none (the user doesn’t have to be logged in)
@@ -125,15 +135,7 @@ confirm 누르면 댓글이 수정되고 detail 창으로 돌아감. cancel 버�
    - Exception: 
    - Acceptance test: 
       - Should get the list of recipes when the user selects categories, enters keyword, price.
-      - Should get the list of recipes when the user already entered keyword, price.
-14. 크롤링 → 주기별로 크롤링
-15. 유저 관리, 
-   - Actor: Master(Manager)
-   - Preconditions: manage 권한 획득, 유저에 대한 신고를 접수받음.
-   - Scenario:
-      - 마스터만 들어갈 수 있는 manage page로 들어감.
-      - 접수된 신고들을 확인할 수 있음.
-      - 유저에 대한 신고를 보고 관리자는 유저에게 제재를 할 수 있음.
+
 16. Add an ingredient when you can't find a certain ingredient in our DB
    - Actor: User
    - Preconditions: 
@@ -144,21 +146,29 @@ confirm 누르면 댓글이 수정되고 detail 창으로 돌아감. cancel 버�
    - Acceptance test: 
       - After the user added an ingredient, price of the ingredient, both information must be saved for the recipe.
       - The added information must not be saved on the DB.
-17. 레시피 추가할 때 재료 가격 표시 (+재료당 가격 계산)
+
+17. Calculate the estimated price of the recipe
+   - Actor: User
+   - Preconditions: User is logged in, and is writing a recipe. The user already added all the ingredients to the recipe page.
+   - Scenario:
+      - The user can see the total price of the recipe at the bottom of the create-recipe page. The price will be calculated based on the ingredients the user previously added on the same page. The ingredients (among with its price) are added periodically from time to time, searched from websites. 
+
 18. Recommend similar (same ingredients, same category...) to the current recipe
    - Actor: User
    - Preconditions: User clicked the recommended recipe and is in Recipe Detail page
    - Scenario: 
       - User is watching the recipe detail page
       - You can see the recommended recipes that include ingredients used in the current recipe you are watching.  
-      - If you have some of the ingredients left after following the recipe you might move on to these recommended recipes  
-19. 요청 게시판: DB에 추가해줬으면 하는 재료
- Actor: 레시피를 구성하는 도중 데이터베이스에 없는 재료를 추가하길 원하는 유저
- Preconditions: logged in, 레시피 추가하는 페이지에 들어감
- Scenario:
-재료 추가하는 곳에서 직접 입력을 선택할 수 있음.
-재료의 이름과 가격을 입력함.
-추가 버튼을 누르면 없던 재료가 데이터베이스에 추가됨.
+      - If you have some of the ingredients left after following the recipe you might move on to these recommended recipes 
+
+19. Add ingredients that you want.
+   - Actor: User who wants to request some ingredients that weren't in the create-recipe's page's ingredient list. 
+   - Preconditions: The user must be logged in, writing a recipe in the create-recipe page.
+   - Scenario: 
+     - The user is writing a recipe, wants to add an ingredient which isn't in our "refrigerator" (database).
+     - The user inputs the ingredient by typing in the name, price per unit, price of the whole package of the ingredient.
+     - The user clicks on the confirm button to add this ingredient to the ingredient list.
+     - When the user adds an ingredient, this is NOT added to the database (meaning it won't be there even if you search it).
 
 # UI details
 
