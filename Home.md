@@ -63,63 +63,63 @@ Our service aims to provide tight-on-budget people who want to make sure that th
 
 
 6. Get recipe's details
-   - Actor: User
-   - Preconditions: Shown a list of recipes
-   - Scenario: 
-      - I searched a keyword (ex: 김치찌개) and was shown a list. 
-      - I clicked on a specific category, and was shown a list.
-      - I searched for a range of price, and was shown a list.
-   - Exception:
-      - If a user is watching a recipe detail page, and the author of the recipe deletes / edits the page, the page must be redirected to a not found page on the next page refresh.
-   - Acceptance test:
-      - When the user clicks on an image, or the title of the recipe the user wants to see the details of, the page should be redirected to this detail page.
+  - Actor: User
+  - Preconditions: Shown a list of recipes
+  - Scenario: 
+    - I searched a keyword (ex: 김치찌개) and was shown a list. 
+    - I clicked on a specific category, and was shown a list.
+    - I searched for a range of price, and was shown a list.
+  - Exception:
+    - If a user is watching a recipe detail page, and the author of the recipe deletes / edits the page, the page must be redirected to a not found page on the next page refresh.
+  - Acceptance test:
+    - When the user clicks on an image, or the title of the recipe the user wants to see the details of, the page should be redirected to this detail page.
 
 
 7. View a list of recipes after search
-   - Actor: User
-   - Preconditions : Logged in, clicked the recipe searched button
-   - Scenario : 
-      - I searched a keyword(+ possibly budgets and some tags)
-      - List are shown based on those keywords and tags
-      - I can change the sort method (ex) accuracy, RECIPICK recommendation ranking, Likes, etc
-   - Exception:
-   - Acceptance test:
-      - Make a script that generates random selections of budget, categories and see if appropriate recipes are well recommended
+  - Actor: User
+  - Preconditions : Logged in, clicked the recipe searched button
+  - Scenario : 
+    - I searched a keyword(+ possibly budgets and some tags)
+    - List are shown based on those keywords and tags
+    - I can change the sort method (ex) accuracy, RECIPICK recommendation ranking, Likes, etc
+  - Exception:
+  - Acceptance test:
+    - Make a script that generates random selections of budget, categories and see if appropriate recipes are well recommended
 
 
 8. Add a recipe
-   - Actor: User
-   - Preconditions: Logged in
-   - Scenario: 
-      - I want to share my idea of a good, cheap or fast recipe
-   - Exception:
-      - The price of the ingredients are changed while the user is writing a recipe. 
-   - Acceptance test: 
-      - After the user clicks on “Confirm recipe”, the recipe must be added to the recipe database.
-      - Example of recipe: { Name: "김치찌개 라면", Ingredients: ["CU - '김치찌개 라면' - 2000 - 2000", {"CU - '스펨' - 560 - 4000}], Instructions: ["File image", "Text for instructions."], Category: [Korean]}
-      - All the details the user inputted must be saved. (Ex: Title: 김치찌개, Instructions: {...}..., must be saved).
+  - Actor: User
+  - Preconditions: Logged in
+  - Scenario: 
+    - I want to share my idea of a good, cheap or fast recipe
+  - Exception:
+    - The price of the ingredients are changed while the user is writing a recipe. 
+  - Acceptance test: 
+  - After the user clicks on “Confirm recipe”, the recipe must be added to the recipe database.
+    - Example of recipe: { Name: "김치찌개 라면", Ingredients: ["CU - '김치찌개 라면' - 2000 - 2000", {"CU - '스펨' - 560 - 4000}], Instructions: ["File image", "Text for instructions."], Category: [Korean]}
+    - All the details the user inputted must be saved. (Ex: Title: 김치찌개, Instructions: {...}..., must be saved).
 
 
 9. Edit, delete a recipe
-   - Actor: A person who want to edit/delete recipe.
-   - Preconditions: Logged in, shown a recipe detail which is made by the person.
-   - Scenario1: 
-      - I clicked the edit recipe button in recipe detail page.
-      - Go to recipe edit page.
-      - Revise content.
-      - Click confirm button.
-      - Recipe edited.
-   - Scenario2:
-      - I clicked the delete recipe button in recipe detail page.
-      - Risk : Really delete? Are you sure?????
-         - If I click yes, the recipe and its comments will be deleted.
-         - If I click no, trying to delete will be canceled.
-   - Acceptance Test:
-      - I clicked the edit recipe button, it should go to the recipe edit page.
-      - I changed the comment in the recipe edit page and click the confirm button, it should go to the recipe detail page and the content should be changed to what I put.
-      - I clicked the delete recipe button -> reask : really delete?
-         - case1: click confirm -> delete the recipe and go to the previous page of detail page.
-         - case2: click cancel -> return to detail page.
+  - Actor: A person who want to edit/delete recipe.
+  - Preconditions: Logged in, shown a recipe detail which is made by the person.
+  - Scenario1: 
+    - I clicked the edit recipe button in recipe detail page.
+    - Go to recipe edit page.
+    - Revise content.
+    - Click confirm button.
+    - Recipe edited.
+  - Scenario2:
+    - I clicked the delete recipe button in recipe detail page.
+    - Risk : Really delete? Are you sure?????
+       - If I click yes, the recipe and its comments will be deleted.
+       - If I click no, trying to delete will be canceled.
+  - Acceptance Test:
+    - I clicked the edit recipe button, it should go to the recipe edit page.
+    - I changed the comment in the recipe edit page and click the confirm button, it should go to the recipe detail page and the content should be changed to what I put.
+    - I clicked the delete recipe button -> reask : really delete?
+       - case1: click confirm -> delete the recipe and go to the previous page of detail page.
+       - case2: click cancel -> return to detail page.
 
 
 10. Comment on recipe (Add, edit, delete comments)
@@ -223,6 +223,3 @@ Our service aims to provide tight-on-budget people who want to make sure that th
 
 ## MyProfile
 ![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MyProfile.png)
-
-## SignUp
-![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/SignUpPage.png)
