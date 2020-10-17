@@ -15,9 +15,9 @@ Our service aims to provide tight-on-budget people who want to make sure that th
 ![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Market%20Competitors%20Analysis.png)
 
 
-# User stories
+# User stories (features)
 
-1. Login
+1. **Login**
   - Actor: User
   - Preconditions: The user is already signed up (already has an account).
   - Scenario: 
@@ -26,7 +26,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     - The user inputs its credentials (id, password). Upon clicking on login button, the user is logged in if the credentials are correct and registered in our database. Else, an alert mentioning that the id/password is wrong.
 
 
-2. Logout
+2. **Logout**
   - Actor: User
   - Preconditions: The user is already logged in.
   - Scenario: 
@@ -34,7 +34,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     - Anywhere from where the user can access logged in, the user can click on the logout button on the top to be redirected to the main page, logged out.
 
 
-3. Sign Up
+3. **Sign Up**
   - Actor: User
   - Preconditions: None.
   - Scenario: 
@@ -42,7 +42,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
      - The user inputs its credentials including Name, Id, Password, Email for confirmation. Upon clicking on confirmation, an email will be sent for confirmation. The user will be able to successfully log in once the email has been confirmed. 
 
 
-4. Mainpage:
+4. **Mainpage:**
   - Actor: Users
   - Feature: Search, Move between pages
   - Precondition: The user already logged in. After logged in, the page is 
@@ -50,7 +50,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     1. Logged in, the user would want to search for new recipes, look at recommended recipes and click for more detail, go onto his/her own mypage, go onto the category list...
 
 
-5. Price based search
+5. **Price based search**
   - Actor: I am a customer who wants to search recipes based on price
   - Preconditions: None
   - Scenario: 
@@ -62,7 +62,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     - Output: 0 or more recipes that contains "김치찌개" in their title, and whose price is between 2000~7000 원.
 
 
-6. Get recipe's details
+6. **Get recipe's details**
   - Actor: User
   - Preconditions: Shown a list of recipes
   - Scenario: 
@@ -75,7 +75,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     - When the user clicks on an image, or the title of the recipe the user wants to see the details of, the page should be redirected to this detail page.
 
 
-7. View a list of recipes after search
+7. **View a list of recipes after search**
   - Actor: User
   - Preconditions : Logged in, clicked the recipe searched button
   - Scenario : 
@@ -87,7 +87,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     - Make a script that generates random selections of budget, categories and see if appropriate recipes are well recommended
 
 
-8. Add a recipe
+8. **Add a recipe**
   - Actor: User
   - Preconditions: Logged in
   - Scenario: 
@@ -100,7 +100,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
     - All the details the user inputted must be saved. (Ex: Title: 김치찌개, Instructions: {...}..., must be saved).
 
 
-9. Edit, delete a recipe
+9. **Edit, delete a recipe**
   - Actor: A person who want to edit/delete recipe.
   - Preconditions: Logged in, shown a recipe detail which is made by the person.
   - Scenario1: 
@@ -122,7 +122,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
        - case2: click cancel -> return to detail page.
 
 
-10. Comment on recipe (Add, edit, delete comments)
+10. **Comment on recipe (Add, edit, delete comments)**
  - Actor: Users who want to add a comment, or edit/delete comments already written.
  - Preconditions: Must be logged in, clicked on article/detail page and has already written comments (for edit and delete).
  - Scenario 1(writing comments):
@@ -136,7 +136,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
         - When you click on delete, there will be  pop up where you must confirm whether or not you will really delete.
         - When you click on edit, the comment will become editable. Click on confirm when you are done. You are always in the detail page. If you click on cancel while editing, the changes you made will be gone.
 
-11. Like or/and scrap a recipe
+11. **Like or/and scrap a recipe**
    - Actor: A person who wants to like or scrap the recipe.
    - Preconditions: Logged in, in recipe detail page.
    - Scenario1:
@@ -151,7 +151,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
       - If I click scrap button in the recipe detail page -> the number of scraps should increase by 1 -> I should be able to find the scrapped recipe in my page.
 
 
-12. Follow a cook
+12. **Follow a cook**
    - Actor: Users
    - Preconditions: I’m logged in, I want to follow this particular user I appreciate
    - Scenario:
@@ -162,7 +162,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
       - Now I get alarms if he/she uploads recipes
 
 
-13. Advanced search for category search
+13. **Advanced search for category search**
    - Actor: user
    - Preconditions: none (the user doesn’t have to be logged in)
    - Scenario: 
@@ -172,7 +172,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
       - Should get the list of recipes when the user selects categories, enters keyword, price.
 
 
-16. Add an ingredient when you can't find a certain ingredient in our DB
+16. **Add an ingredient when you can't find a certain ingredient in our DB**
    - Actor: User
    - Preconditions: 
       - The user must be logged in, and must be trying to add a recipe.
@@ -184,14 +184,14 @@ Our service aims to provide tight-on-budget people who want to make sure that th
       - The added information must not be saved on the DB.
 
 
-17. Calculate the estimated price of the recipe
+17. **Calculate the estimated price of the recipe**
    - Actor: User
    - Preconditions: User is logged in, and is writing a recipe. The user already added all the ingredients to the recipe page.
    - Scenario:
       - The user can see the total price of the recipe at the bottom of the create-recipe page. The price will be calculated based on the ingredients the user previously added on the same page. The ingredients (among with its price) are added periodically from time to time, searched from websites. 
 
 
-18. Recommend similar (same ingredients, same category...) to the current recipe
+18. **Recommend similar (same ingredients, same category...) to the current recipe**
    - Actor: User
    - Preconditions: User clicked the recommended recipe and is in Recipe Detail page
    - Scenario: 
@@ -200,7 +200,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
       - If you have some of the ingredients left after following the recipe you might move on to these recommended recipes 
 
 
-19. Add ingredients that you want.
+19. **Add ingredients that you want.**
    - Actor: User who wants to request some ingredients that weren't in the create-recipe's page's ingredient list. 
    - Preconditions: The user must be logged in, writing a recipe in the create-recipe page.
    - Scenario: 
