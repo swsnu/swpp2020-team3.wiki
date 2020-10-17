@@ -23,7 +23,8 @@ Our service aims to provide tight-on-budget people who want to make sure that th
   - Scenario: 
     - The user wants to log in. 
     - Anywhere from where the user can access without having to log in, the user can click on the login button on the top to be redirected to the log in page.
-    - The user inputs its credentials (id, password). Upon clicking on login button, the user is logged in if the credentials are correct and registered in our database. Else, an alert mentioning that the id/password is wrong.  
+    - The user inputs its credentials (id, password). Upon clicking on login button, the user is logged in if the credentials are correct and registered in our database. Else, an alert mentioning that the id/password is wrong.   
+  
 
 2. **Logout**
   - Actor: User
