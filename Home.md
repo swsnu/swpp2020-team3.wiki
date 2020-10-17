@@ -213,7 +213,7 @@ Our service aims to provide tight-on-budget people who want to make sure that th
 # UI details
 
 ## Total overview:
-![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/TotalRedirection.png)
+![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/TotalOverview.png)
 
 ## Main Page
 <img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MainPageRedirection.jpg" width="500" height="800">
