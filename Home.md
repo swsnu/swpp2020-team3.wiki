@@ -18,25 +18,53 @@ Our service aims to provide tight-on-budget people who want to make sure that th
 # User stories
 
 1. Login
+  - Actor: User
+  - Preconditions: The user is already signed up (already has an account).
+  - Scenario: 
+    - The user wants to log in. 
+    - Anywhere from where the user can access without having to log in, the user can click on the login button on the top to be redirected to the log in page.
+    - The user inputs its credentials (id, password). Upon clicking on login button, the user is logged in if the credentials are correct and registered in our database. Else, an alert mentioning that the id/password is wrong.
+
 
 2. Logout
+  - Actor: User
+  - Preconditions: The user is already logged in.
+  - Scenario: 
+    - The user wants to log out. 
+    - Anywhere from where the user can access logged in, the user can click on the logout button on the top to be redirected to the main page, logged out.
+
 
 3. Sign Up
+  - Actor: User
+  - Preconditions: None.
+  - Scenario: 
+     - The user wants to sign up. Anywhere from where the user can access without having to log in, the user can click on the sign up button on the top to be redirected to the signup page.
+     - The user inputs its credentials including Name, Id, Password, Email for confirmation. Upon clicking on confirmation, an email will be sent for confirmation. The user will be able to successfully log in once the email has been confirmed. 
+
 
 4. Mainpage:
-- Actor: Users
-- Feature: Search, Move between pages
-- Precondition: The user already logged in. After logged in, the page is 
-- Scenario: 
+  - Actor: Users
+  - Feature: Search, Move between pages
+  - Precondition: The user already logged in. After logged in, the page is 
+  - Scenario: 
     1. Logged in, the user would want to search for new recipes, look at recommended recipes and click for more detail, go onto his/her own mypage, go onto the category list...
 
-5. Price based search
-I am a customer who wants to search recipes based on price
-⇒ Three search bars
 
-6. Get Recipe's details
+5. Price based search
+  - Actor: I am a customer who wants to search recipes based on price
+  - Preconditions: None
+  - Scenario: 
+    - The user is on a page where he/she can access the search bar.
+    - The user is given three search bars: one to type in the name of the menu he/she is looking for, one two input the minimum price limit, and another to input the maximum price limit. 
+    - Upon clicking search, the user is shown a list of recipes that match the conditions above.
+  - Acceptance test:
+    - Input: "김치찌개", "2000"(원), "7000"(원).
+    - Output: 0 or more recipes that contains "김치찌개" in their title, and whose price is between 2000~7000 원.
+
+
+6. Get recipe's details
    - Actor: User
-   - Preconditions: Logged in, shown a list of recipes
+   - Preconditions: Shown a list of recipes
    - Scenario: 
       - I searched a keyword (ex: 김치찌개) and was shown a list. 
       - I clicked on a specific category, and was shown a list.
@@ -45,6 +73,7 @@ I am a customer who wants to search recipes based on price
       - If a user is watching a recipe detail page, and the author of the recipe deletes / edits the page, the page must be redirected to a not found page on the next page refresh.
    - Acceptance test:
       - When the user clicks on an image, or the title of the recipe the user wants to see the details of, the page should be redirected to this detail page.
+
 
 7. View a list of recipes after search
    - Actor: User
@@ -57,6 +86,7 @@ I am a customer who wants to search recipes based on price
    - Acceptance test:
       - Make a script that generates random selections of budget, categories and see if appropriate recipes are well recommended
 
+
 8. Add a recipe
    - Actor: User
    - Preconditions: Logged in
@@ -66,7 +96,9 @@ I am a customer who wants to search recipes based on price
       - The price of the ingredients are changed while the user is writing a recipe. 
    - Acceptance test: 
       - After the user clicks on “Confirm recipe”, the recipe must be added to the recipe database.
+      - Example of recipe: { Name: "김치찌개 라면", Ingredients: ["CU - '김치찌개 라면' - 2000 - 2000", {"CU - '스펨' - 560 - 4000}], Instructions: ["File image", "Text for instructions."], Category: [Korean]}
       - All the details the user inputted must be saved. (Ex: Title: 김치찌개, Instructions: {...}..., must be saved).
+
 
 9. Edit, delete a recipe
    - Actor: A person who want to edit/delete recipe.
@@ -88,6 +120,7 @@ I am a customer who wants to search recipes based on price
       - I clicked the delete recipe button -> reask : really delete?
          - case1: click confirm -> delete the recipe and go to the previous page of detail page.
          - case2: click cancel -> return to detail page.
+
 
 10. Comment on recipe (Add, edit, delete comments)
  - Actor: Users who want to add a comment, or edit/delete comments already written.
@@ -117,6 +150,7 @@ I am a customer who wants to search recipes based on price
       - If I click like button in the recipe detail page -> the number of likes should increase by 1.
       - If I click scrap button in the recipe detail page -> the number of scraps should increase by 1 -> I should be able to find the scrapped recipe in my page.
 
+
 12. Follow a cook
    - Actor: Users
    - Preconditions: I’m logged in, I want to follow this particular user I appreciate
@@ -127,6 +161,7 @@ I am a customer who wants to search recipes based on price
       - I clicked follow on him.her
       - Now I get alarms if he/she uploads recipes
 
+
 13. Advanced search for category search
    - Actor: user
    - Preconditions: none (the user doesn’t have to be logged in)
@@ -135,6 +170,7 @@ I am a customer who wants to search recipes based on price
    - Exception: 
    - Acceptance test: 
       - Should get the list of recipes when the user selects categories, enters keyword, price.
+
 
 16. Add an ingredient when you can't find a certain ingredient in our DB
    - Actor: User
@@ -147,11 +183,13 @@ I am a customer who wants to search recipes based on price
       - After the user added an ingredient, price of the ingredient, both information must be saved for the recipe.
       - The added information must not be saved on the DB.
 
+
 17. Calculate the estimated price of the recipe
    - Actor: User
    - Preconditions: User is logged in, and is writing a recipe. The user already added all the ingredients to the recipe page.
    - Scenario:
       - The user can see the total price of the recipe at the bottom of the create-recipe page. The price will be calculated based on the ingredients the user previously added on the same page. The ingredients (among with its price) are added periodically from time to time, searched from websites. 
+
 
 18. Recommend similar (same ingredients, same category...) to the current recipe
    - Actor: User
@@ -160,6 +198,7 @@ I am a customer who wants to search recipes based on price
       - User is watching the recipe detail page
       - You can see the recommended recipes that include ingredients used in the current recipe you are watching.  
       - If you have some of the ingredients left after following the recipe you might move on to these recommended recipes 
+
 
 19. Add ingredients that you want.
    - Actor: User who wants to request some ingredients that weren't in the create-recipe's page's ingredient list. 
@@ -170,6 +209,7 @@ I am a customer who wants to search recipes based on price
      - The user clicks on the confirm button to add this ingredient to the ingredient list.
      - When the user adds an ingredient, this is NOT added to the database (meaning it won't be there even if you search it).
 
+
 # UI details
 
 ## Main Page
@@ -177,3 +217,5 @@ I am a customer who wants to search recipes based on price
 
 ## Detail Page
 <img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Detail page.PNG" width="500" height="800">
+
+## Create Page
