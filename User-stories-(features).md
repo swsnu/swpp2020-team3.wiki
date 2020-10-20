@@ -1,7 +1,7 @@
 # User stories (features)
 
 1. **Login**
-  - Actor: User
+  - Actor: User 
   - Preconditions: The user is already signed up (already has an account).
   - Scenario: 
     - The user wants to log in. 
