@@ -207,4 +207,19 @@ Our service aims to provide tight-on-budget people who want to make sure that th
      - The user inputs the ingredient by typing in the name, price per unit, price of the whole package of the ingredient.
      - The user clicks on the confirm button to add this ingredient to the ingredient list.
      - When the user adds an ingredient, this is NOT added to the database (meaning it won't be there even if you search it).  
- 
+ # UI details
+
+## Total overview:
+![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/TotalOverview.png)
+
+## Main Page
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MainPageRedirection.jpg" width="500" height="800">
+
+## Detail Page
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/DetailPage_ListPage_Explained.jpg" width="500" height="800">
+
+## Create Page
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/CreatePageDetails.png" width="500" height="800">
+
+## MyProfile
+<img src="https://github.com/swsnu/swpp2020-team3/blob/master/Photos/MyProfile.png" width="500" height="800">
