@@ -1,0 +1,45 @@
+### Look at examples of other team ([design_example](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning-examples/Design_and_Planning_example.pdf), [기완팀](https://github.com/swsnu/swpp2019-team8/wiki/Design-and-Planning-Document))
+
+
+# System architecture
+- Use standard architectural features (MVC, client-server...)
+- Major interfaces between components
+
+## Models 
+- ER diagram (optional)
+- relation schema
+
+## Views 
+- UI for view design
+- Functionality and requirements for each page:
+  - Functionality `url`
+
+## Controller
+- What we need to get from views, and send to models.
+
+# Design details
+
+## Frontend Design
+### Frontend components
+- Containers, components and actioncreators
+- Look at example (kiwan team)
+### Frontend algorithms
+- What each function does
+### Frontend relations
+- Relation between components
+- Look at sample example
+
+## Backend Design
+- Detailed specifications of API
+- Look at example
+
+# Implementation plan
+- Table that divides workload
+
+# Testing plan
+### Unit testing
+### Functional testing
+### Integration testing
+
+# Document revision history
+Rev 1.0 -- initial version
