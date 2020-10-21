@@ -1,5 +1,5 @@
 ### Look at examples of other team ([design_example](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning-examples/Design_and_Planning_example.pdf), [기완팀](https://github.com/swsnu/swpp2019-team8/wiki/Design-and-Planning-Document))
-
+### Refer to the markdown page provided: [design-and-planning](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning.md)
 
 # System architecture
 - Use standard architectural features (MVC, client-server...)
