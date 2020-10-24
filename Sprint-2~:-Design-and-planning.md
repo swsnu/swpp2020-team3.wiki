@@ -27,6 +27,7 @@
 - What each function does
 ### Frontend relations
 - Relation between components
+![Frontend Relation Schema](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_Relation_Schema.png)
 - Look at sample example
 
 ## Backend Design
