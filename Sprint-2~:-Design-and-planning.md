@@ -18,6 +18,7 @@ Major interfaces between components:
 
 ## Views 
 - UI for view design
+![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/TotalOverview.png)
 - Functionality and requirements for each page:
   1. `/signup`: Signup 
       - Sign up a new user
