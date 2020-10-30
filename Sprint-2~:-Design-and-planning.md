@@ -102,7 +102,7 @@ What is written below is the data that the server sends back to the user along w
 |  | /signin | X | Log in | X | X |
 |  | /signout | Log out  | X | X | X |
 |  | /user/:id | Get specific user | X | X | X |
-| Recipe | /recipe | Get recipes | Post Recipe | X | X |
+| Recipe | /recipe | Get recipes | Post recipe | X | X |
 |  | /recipe/:id | Get specified recipe | X | Modify specified recipe | Delete specified recipe |
 |  | /recipe/:id/comment | Get comments of specified recipe | Post comment to specified recipe | X | X |
 | Ingredient | /ingredient | X | Post ingredient  | X | X |
