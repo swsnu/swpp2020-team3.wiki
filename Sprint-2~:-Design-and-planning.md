@@ -4,6 +4,7 @@
 # System architecture
 - Use standard architectural features (MVC, client-server...)
 - Major interfaces between components
+![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Deployment%20plan.png)
 
 ## Models 
 - ER diagram (optional)
