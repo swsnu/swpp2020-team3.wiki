@@ -84,7 +84,7 @@ What is written below is the data that the server sends back to the user along w
 ## Frontend Design
 ### Frontend components
 - Containers, components and actioncreators
-![Frontend Components](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_components.png)
+![Frontend Components](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_component.png)
 
 ### Frontend algorithms
 - What each function does
