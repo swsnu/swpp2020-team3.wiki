@@ -95,6 +95,13 @@ What is written below is the data that the server sends back to the user along w
 
 ## Backend Design
 - Detailed specifications of API
+
+| Model | API | GET | POST | PUT | DELETE |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| User | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+|  | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+| User | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+| User | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
 - Look at example
 
 # Implementation plan
