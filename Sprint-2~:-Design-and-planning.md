@@ -228,7 +228,24 @@ Redirect to list page with corresponding search query
 
 
 # Implementation plan
-- Table that divides workload
+
+| Feature | Difficulties (1~5) | Times (days) | Sprint | Person | Challenge |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Sign up | 1 | 1| 2 | - | |
+| Main page | 1 | 1 | 2 | 권지웅 | |
+| Recipe list | 1 | 1 | 2 | 김훈 | |
+| Create recipe | 1 |1| 2 | 김현수 | | 
+| Comment | 2 | 4 | 3 | - | |
+| Recipe detail | 1 |1| 2|김기덕 | | 
+| Retrieve ingredients | 3 | 5 | 3 | - ||
+| Seed the database | 1 | 2 | 3 | - | |
+| (ML) Recommend article | 4 | 6 | - | |
+| Board implementation | 3 | 7 | 3 | - | |
+| Alert feature | 3 | 6 | 3 | - | |
+| Testing | 2 | 10 | 4 | 
+| Design | 2 | 10 | 4 | - | |
+| Additional features | ? | 10 | 5 | - | |
+
 
 # Testing plan
 ### Unit testing
