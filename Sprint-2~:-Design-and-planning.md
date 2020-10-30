@@ -3,6 +3,7 @@
 
 # System architecture
 - Use standard architectural features (MVC, client-server...)
+![Deployment plan](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Deployment%20plan.png)
 - Major interfaces between components
 
 ## Models 
@@ -13,6 +14,7 @@
 - UI for view design
 - Functionality and requirements for each page:
   - Functionality `url`
+- 헬로! 나 지금 수정 중
 
 ## Controller
 - What we need to get from views, and send to models.
