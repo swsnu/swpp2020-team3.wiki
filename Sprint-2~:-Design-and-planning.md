@@ -77,6 +77,7 @@
 
 ## Frontend Design
 ### Frontend components
+![Frontend Components](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_components.png)
 - Containers, components and actioncreators
 - Look at example (kiwan team)
 ### Frontend algorithms
