@@ -7,6 +7,7 @@
 
 ## Models 
 - ER diagram (optional)
+![ER DIAGRAM](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Backend_model.PNG)
 - relation schema
 
 ## Views 
