@@ -95,8 +95,16 @@
 
 # Testing plan
 ### Unit testing
+Every components and modules should be tested. In each sprint, we will test implemented modules using following frameworks. We expect the code coverage to be over 90%.
+- React: Jest & Enzyme
+- Django: Python unit test
 ### Functional testing
+Every APIs must be tested. We will use following frameworks and mock data to test. In sprint 3, we will cover testing RESTful API for authentication, recipelist, recipe, ingredient, comment, reply and photo. We will also test API for reply.
+- React: Jest & Enzyme
+- Django: Python unit test
 ### Integration testing
-
+Since Cucumber automatically maps user stories into tests for users and provides testing without a human in the loop to perform the actions, we will use Cucumber for acceptance testing. We already wrote necessary user stories in sprint 1. We will test them in sprint 5. For integration testing, we will use Travis CI.
+- Acceptance Testing: Cucumber
+- Integration Testing: Travis CI
 # Document revision history
 Rev 1.0 -- initial version
