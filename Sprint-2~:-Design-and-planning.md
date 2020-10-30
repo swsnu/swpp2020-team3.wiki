@@ -83,15 +83,129 @@ What is written below is the data that the server sends back to the user along w
 
 ## Frontend Design
 ### Frontend components
-![Frontend Components](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_components.png)
 - Containers, components and actioncreators
-- Look at example (kiwan team)
+![Frontend Components](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_components.png)
+
 ### Frontend algorithms
 - What each function does
+### 1. Components
+
+#### 1. Sign up
+- onClickSignButton:   
+call backend sign up api and make a new user. If successful, redirect to main page.
+
+#### 2. Log In
+- onClickLoginButton:   
+call backend sign in api. If authenticated successfully, change state accordingly and redirect to main page. If not, alert!
+
+#### 3. Create Page
+* onClickCreateSubmitButton:   
+Create a new recipe. Send create-recipe data to server to update the server database. Redirect to newly created recipe page.
+* onClickAddstepButton:  
+Add a new step in Create Page. New Description(Text) and Image field created.
+* onClickCreateIngredientSelect:   
+Search the typed ingredient in the server database and show the result. The user select the ingredient shown.
+
+#### 4. Main Page
+* onClickRandomRecipeImage:   
+In main page, we show daily random recipe for users. If user click the image/division, redirect to corresponding recipe detail page.
+* onClickCreateRecipeImage:   
+Redirect to create recipe page.
+* onClickRandomRecipeImage:   
+In main page, we show recommended recipe for users. If user click the image/division, redirect to corresponding recipe detail page.
+
+#### 5. List Page
+* onClickCategoryHandler:   
+You can choose category in the list page. Choose multiple category and confirm search, you get sorted result of your query. 
+* onClickSearchOptionsHandler:   
+Click this button. Search options like 'recent', 'most viewed', etc will be shown
+* onClickSelectModeSearchHandler:   
+Select the search option shown above. Corresponding result will be rendered 
+* onClickSearchConfirmHandler:   
+Confirm all search options and show corresponding result
+* onClickRecipeHandler:    
+Redirect to corresponding recipe detail page.
+* onClickListPagePreviousHandler:      
+Move to previous page block
+* onClickListPageNumberHandler:   
+Move to clicked page
+* onClickListPageNextHandler:  
+Move to next page block
+
+#### 6. Detail Page
+* onClickCreateCommentButton:  
+Create a new comment
+* onClickEditCommentButton:  
+Edit a comment
+* onClickDeleteCommentButton:  
+Delete a chosen comment 
+* onClickRatingConfirmButton:  
+Confirm your rating of the recipe
+* onClickCommentPageNumber:  
+Move to clicked comment page
+* onClickCreateReplyButton:  
+Create a reply(comment of comment)
+* onClickEditReplyButton:  
+Edit a chosen reply
+* onClickDeleteReplyButton:  
+Delete a chosen reply
+
+#### 7. My Page
+* onClickChangeImageButton:  
+Change the profile image
+* onClickTabList:   
+There are list of tabs in my-page (My-profile, liked recipes, settings, Scrapped recipes) Move to corresponding tab by clicking.
+* onClickLikedRecipeImage:  
+Redirect to corresponding recipe detail page
+* onClickSettingConfirmButton:  
+Confirm the changes in the setting tab.
+
+
+### 2. Sub-Components
+#### Header
+* onClickLogo:  
+Redirect to main-page
+* onClickCategory:  
+Redirect to list-page of corresponding category
+* onClickLogoutButton:  
+Call backend api logout and redirect to main-page
+* onClickLoginButton:  
+Call backend api login and redirect to main-page
+* onClickSignupButton:  
+Redirect to signup page
+* onClickCreateButton:  
+Redirect to Create page
+* onClickSearchConfirm:  
+Redirect to list page with corresponding search query
+
+### 3. Services
+#### 1. user-service
++ sign_up : Call backend sign_up api, return result 
++ sign_in : Call backend sign_in api, return result  
++ sign_out : Call backend sign_out api, return result 
++ get_user_by_id : Call backend User api, return user
++ post_liked_recipe : Call backend post recipe api, return result
++ delete_liked_recipe : Call backend delete recipe api, return result 
++ post_setting_price  : Call backend post User api, return result (set user default price)
++ edit_setting_price  : Call backend post User api, return result
++ get_liked_recipe  : Call backend get recipe api, return recipe
++ get_setting_price  : Call backend get User api, return user default price
+
+#### 2. recipe-service
++ post_recipe, comment, reply : Call backend api (post the data), return result
++ edit_recipe, comment, reply : Call backend api (edit the data), return result
++ delete_recipe, comment, reply : Call backend api (delete the data), return result
++ get_recipe, comment, reply : Call backend api, return recipe/comment/reply
+
+#### 3. management-service
++ post_ingredient : Call backend api (post the data), return result
++ edit_ingredient : Call backend api (edit the data), return result
++ delete_ingredient : Call backend api (delete the data), return result
++ get_ingredient : Call backend api, return ingredient
 ### Frontend relations
 - Relation between components
 ![Frontend Relation Schema](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_Relation_Schema.png)
-- Look at sample example
+
 
 ## Backend Design
 - Detailed specifications of API
@@ -111,7 +225,6 @@ What is written below is the data that the server sends back to the user along w
 |  | /comment/:id/reply | Get replies of specified comment | Post reply to specified comment | X | X |
 | Reply | /reply/:id | Get specified reply | X | Modify specified reply | Delete specified reply |
 
-- Look at example
 
 # Implementation plan
 - Table that divides workload
