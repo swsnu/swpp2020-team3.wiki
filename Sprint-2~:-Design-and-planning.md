@@ -98,10 +98,19 @@ What is written below is the data that the server sends back to the user along w
 
 | Model | API | GET | POST | PUT | DELETE |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| User | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
-|  | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
-| User | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
-| User | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+| User | /signup | X | Create new user  | X | X |
+|  | /signin | X | Log in | X | X |
+|  | /signout | Log out  | X | X | X |
+|  | /user/:id | Get specific user | X | X | X |
+| Recipe | /recipe | Get recipes | Post Recipe | X | X |
+|  | /recipe/:id | Get specified recipe | X | Modify specified recipe | Delete specified recipe |
+|  | /recipe/:id/comment | Get comments of specified recipe | Post comment to specified recipe | X | X |
+| Ingredient | /ingredient | X | Post ingredient  | X | X |
+|  | /ingredient/:id | Get specified ingredient | X | Modify specified ingredient | Delete specified ingredient |
+| Comment | /comment/:id | Get specified comment | X | Modify specified comment | Delete specified comment |
+|  | /comment/:id/reply | Get replies of specified comment | Post reply to specified comment | X | X |
+| Reply | /reply/:id | Get specified reply | X | Modify specified reply | Delete specified reply |
+
 - Look at example
 
 # Implementation plan
@@ -113,7 +122,7 @@ Every components and modules should be tested. In each sprint, we will test impl
 - React: Jest & Enzyme
 - Django: Python unit test
 ### Functional testing
-Every APIs must be tested. We will use following frameworks and mock data to test. In sprint 3, we will cover testing RESTful API for authentication, recipelist, recipe, ingredient, comment, reply and photo. We will also test API for reply.
+Every APIs must be tested. We will use following frameworks and mock data to test. In sprint 3, we will cover testing RESTful API for authentication, recipe, ingredient, comment, reply and photo. We will also test API for reply.
 - React: Jest & Enzyme
 - Django: Python unit test
 ### Integration testing
