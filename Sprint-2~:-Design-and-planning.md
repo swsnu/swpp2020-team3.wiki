@@ -1,15 +1,20 @@
-### Look at examples of other team ([design_example](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning-examples/Design_and_Planning_example.pdf), [기완팀](https://github.com/swsnu/swpp2019-team8/wiki/Design-and-Planning-Document))
-### Refer to the markdown page provided: [design-and-planning](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning.md)
-
 # System architecture
-- Use standard architectural features (MVC, client-server...)
-- Major interfaces between components
+Major interfaces between components:
 ![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Deployment%20plan.png)
 
 ## Models 
-- ER diagram (optional)
-![ER DIAGRAM](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Backend_model.PNG)
-- relation schema
+- Relational schema:
+![ER DIAGRAM](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Backend_model.PNG)  
+
+- The arrows represent the foreign-key relationship between the tables.  
+- The "id" field, which is not represented in the models are the primary key of each table.  
+- The following is the relationship between the tables: <br/>
+  - Recipe --> Ingredient: many-to-many relationship <br/>
+  - Recipe --> ImageModel: one-to-many relationship <br/>
+  - Comment --> Recipe: one-to-one relationship  
+  - Reply --> Comment: one-to-one relationship  
+  - User --> Recipe: one-to-many relationship
+
 
 ## Views 
 - UI for view design
@@ -75,9 +80,9 @@
 ## Controller
 ![models-view-controller](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/models.png) 
    
-The above diagram represents the model-view-controller relationship of the website.  
-What is written above the arrow represents the data that the user sends to the server.   
-What is written below is the data that the server sends back to the user along with a HTTP response.
+- The above diagram represents the model-view-controller relationship of the website.  
+- What is written above the arrow represents the data that the user sends to the server.   
+- What is written below is the data that the server sends back to the user along with a HTTP response.
 
 
 # Design details
@@ -227,7 +232,7 @@ Redirect to list page with corresponding search query
 | Reply | /reply/:id | Get specified reply | X | Modify specified reply | Delete specified reply |
 
 
-# Implementation plan
+# Implementation plan (tentative)
 
 | Feature | Difficulties (1~5) | Times (days) | Sprint | Person | Challenge |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
@@ -248,17 +253,24 @@ Redirect to list page with corresponding search query
 
 
 # Testing plan
+
 ### Unit testing
 Every components and modules should be tested. In each sprint, we will test implemented modules using following frameworks. We expect the code coverage to be over 90%.
 - React: Jest & Enzyme
 - Django: Python unit test
+
 ### Functional testing
 Every APIs must be tested. We will use following frameworks and mock data to test. In sprint 3, we will cover testing RESTful API for authentication, recipe, ingredient, comment, reply and photo. We will also test API for reply.
 - React: Jest & Enzyme
 - Django: Python unit test
+
 ### Integration testing
 Since Cucumber automatically maps user stories into tests for users and provides testing without a human in the loop to perform the actions, we will use Cucumber for acceptance testing. We already wrote necessary user stories in sprint 1. We will test them in sprint 5. For integration testing, we will use Travis CI.
 - Acceptance Testing: Cucumber
 - Integration Testing: Travis CI
+
 # Document revision history
 Rev 1.0 -- initial version
+
+### Look at examples of other team ([design_example](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning-examples/Design_and_Planning_example.pdf), [기완팀](https://github.com/swsnu/swpp2019-team8/wiki/Design-and-Planning-Document))
+### Refer to the markdown page provided: [design-and-planning](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning.md)
