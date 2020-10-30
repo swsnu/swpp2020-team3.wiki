@@ -71,7 +71,12 @@
       - The user can decide the order of sorting of recipes (sorted from min price to max price, highest rating to lowest rating...)
 
 ## Controller
-- What we need to get from views, and send to models.
+![models-view-controller](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/models.png) 
+   
+The above diagram represents the model-view-controller relationship of the website.  
+What is written above the arrow represents the data that the user sends to the server.   
+What is written below is the data that the server sends back to the user along with a HTTP response.
+
 
 # Design details
 
