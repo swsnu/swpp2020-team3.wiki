@@ -94,15 +94,14 @@ Major interfaces between components:
 ![Frontend Components](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_component.png)
 
 ### Frontend algorithms
-- What each function does
 ### 1. Components
 
-#### 1. Sign up
-- onClickSignButton:   
-call backend sign up api and make a new user. If successful, redirect to main page.
+#### 1. Sign up <br/>
+  - onClickSignButton:   
+ call backend sign up api and make a new user. If successful, redirect to main page.
 
 #### 2. Log In
-- onClickLoginButton:   
+  -  onClickLoginButton:   
 call backend sign in api. If authenticated successfully, change state accordingly and redirect to main page. If not, alert!
 
 #### 3. Create Page
@@ -237,21 +236,31 @@ Redirect to list page with corresponding search query
 
 | Feature | Difficulties (1~5) | Times (days) | Sprint | Person | Challenge |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Sign up | 1 | 1| 2 | - | |
+| Sign up | 1 | 1| 2 | (김현수) | |
 | Main page | 1 | 1 | 2 | 권지웅 | |
 | Recipe list | 1 | 1 | 2 | 김훈 | |
 | Create recipe | 1 |1| 2 | 김현수 | | 
-| Comment | 2 | 4 | 3 | - | |
+| Comment | 2 | 4 | 3 | (김기덕) | |
 | Recipe detail | 1 |1| 2|김기덕 | | 
-| Retrieve ingredients | 3 | 5 | 3 | - ||
-| Seed the database | 1 | 2 | 3 | - | |
-| (ML) Recommend article | 4 | 6 | - | |
-| Board implementation | 3 | 7 | 3 | - | |
-| Alert feature | 3 | 6 | 3 | - | |
-| Testing | 2 | 10 | 4 | 
-| Design | 2 | 10 | 4 | - | |
-| Additional features | ? | 10 | 5 | - | |
+| Retrieve ingredients | 3 | 5 | 3 | (김훈, 김현수) | |
+| Seed the database | 1 | 2 | 3 | (김기덕, 권지웅) | |
+| (ML) Recommend article | 4 | 6 | (all?) | The frontend and backend must work well |
+| Board implementation | 3 | 7 | 3 | (권지웅, 김현수) | |
+| Alert feature | 3 | 6 | 3 | (김기덕, 김훈) | |
+| Testing | 2 | 10 | all | all | In particular, at the end of each sprint, we will assure min 90% coverage |
+| Design | 2 | 10 | 4 | (권지웅 +alpha) | |
+| Additional features | ? | 10 | 5 | - | adding login via social media,  |
 
+Above is a table for the implementation plan of our project.<br/>
+The assignment of the members to the task is tentative and is subject to change. The number of tasks and even some tasks' content can also be modified during future sprints. <br/>
+The tasks are also somewhat ordered in matter of dependencies, i.e. those who come first should be implemented in order to implement the latter ones. <br/>
+We plan on finishing our basic frontend, backend implementation [up to the (ML) part in the table] until the mid-presentation.
+
+### Possible risks:
+- Crawling for ingredients could be harder than expected. <br/>
+We would have to consider many things, for example: don't retrieve the same product but with different quantities, there could be many measuring units...
+- Basic features are too simple. (The main idea could be too simple for the purpose of this class...) <br/>
+> We plan on finishing the basic implementation as soon as possible and jump into additional features such as the "board" feature, "alert" features... Hopefully we would finish all basic implementation by the beginning of the first week of sprint 3, and finish the additional features by beginning of sprint 4.
 
 # Testing plan
 
