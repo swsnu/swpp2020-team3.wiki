@@ -1,5 +1,5 @@
 # Version control:
-- Korean soldiers are one of our customers. We will add a category for soldiers using only PX products.
+- [11/08] Korean soldiers are one of our customers. We will add a category for soldiers using only PX products.
 # Project abstract
 
 Recipick is a service that helps users to find recipes. And while we do recognize that there are many other web-services that recommend recipes based on categories, our service differs from them in that our recommendations are primarily based on budget. Just like some people would want some recipe ideas to lose/gain weight, we highly believe that many people would want to choose recipes based on money. Our website targets these people and offers them the unique budget-based recipe recommendation service. 
