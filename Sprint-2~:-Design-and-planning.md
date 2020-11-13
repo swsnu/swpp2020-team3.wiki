@@ -1,8 +1,9 @@
 # Document revision history
 Rev 1.0 -- initial version <br/>
 Rev 1.1 -- ~ Improved views, changed a few urls. <br/>
-&emsp; &emsp; &emsp;&ensp; ~ Added implementation details about meal-planner (url, views, controller, ...)
-&emsp; &emsp; &emsp;&ensp; ~ Fixed frontend algorithms to match our implementation (improved).
+&emsp; &emsp; &emsp;&ensp; ~ Added implementation details about meal-planner (url, views, controller, ...) <br/>
+&emsp; &emsp; &emsp;&ensp; ~ Fixed frontend algorithms to match our implementation (improved). <br/>
+&emsp; &emsp; &emsp;&ensp; ~ Made documentation reflect our progress: those that are blockquoted are implemented. The others are TODOs.
 
 # System architecture
 Major interfaces between components:
@@ -110,62 +111,62 @@ Major interfaces between components:
 ### 1. Components
 
 #### 1. Sign up <br/>
-  - onClickSubmit:   
- call backend sign up api and make a new user. If successful, redirect to main page.
+  > * onClickSubmit:   
+>  call backend sign up api and make a new user. If successful, redirect to main page.
 
 #### 2. Log In
-  -  onClickSubmit:   
-call backend sign in api. If authenticated successfully, change state accordingly and redirect to main page. If not, alert!
+  > * onClickSubmit:   
+> call backend sign in api. If authenticated successfully, change state accordingly and redirect to main page. If not, alert!
 
 #### 3. Create Page
-* submitHandler:   
-Create a new recipe. Send create-recipe data to server to update the server database. Redirect to newly created recipe page.
-* addStepHandler:  
-Add a new step in Create Page. New Description(Text) and Image field created.
-* deleteStepHandler:
-Delete an added step in Create Page. Text and image field are removed.
-* addSelectedIngredientHandler:   
-Search the typed ingredient in the server database and show the result. The user select the ingredient shown. The total price should reflect the change.
-* deleteSelectedIngredientHandler:
-Delete the added ingredient. The total price should reflect the change.
-* addIngredientQuantity:
-Type the quantity needed for each ingredient added. The total price should reflect the change.
-* onClickChangeColor:
-Add and remove the tags for each recipe. The button will change colors: a darker shade for selected, and a lighter shade for deselected.
-* inputHandler:
-Allow user to type in description for each step.
-* imageHandler:
-Allow user to upload image for each step.
-* thumbnailHandler:
-Allow user to upload image for the thumbnail of the recipe.
+> * submitHandler:   
+> Create a new recipe. Send create-recipe data to server to update the server database. Redirect to newly created recipe page.
+> * addStepHandler:  
+> Add a new step in Create Page. New Description(Text) and Image field created.
+> * deleteStepHandler:
+> Delete an added step in Create Page. Text and image field are removed.
+> * addSelectedIngredientHandler:   
+> Search the typed ingredient in the server database and show the result. The user select the ingredient shown. The total price should reflect the change.
+> * deleteSelectedIngredientHandler:
+> Delete the added ingredient. The total price should reflect the change.
+> * addIngredientQuantity:
+> Type the quantity needed for each ingredient added. The total price should reflect the change.
+> * onClickChangeColor:
+> Add and remove the tags for each recipe. The button will change colors: a darker shade for selected, and a lighter shade for deselected.
+> * inputHandler:
+> Allow user to type in description for each step.
+> * imageHandler:
+> Allow user to upload image for each step.
+> * thumbnailHandler:
+> Allow user to upload image for the thumbnail of the recipe.
 
 #### 4. Main Page
-* toCreateHandler:   
-Redirect to create recipe page.
+> * toCreateHandler:   
+> Redirect to create recipe page.
 
 #### 5. List Page
-* clickCategoryHandler:   
-You can choose category in the list page. Choose multiple category and confirm search, you get sorted result of your query. 
-* clickOptionsHandler:
-Display the search modes.
-* clickSearchModeHandler :   
-Choose a search mode that determines the order of display of recipes.
-* checkInputHandler:
-Check the input keyword for the search, and see if there should be any default values.
-* clickSearchHandler:   
-Confirm all search options and show corresponding result
-* clickRecipeHandler:    
-Redirect to corresponding recipe detail page.
-* clickPagePreviousHandler:      
-Move to previous page block
-* clickPageNumberHandler:   
-Move to clicked page
-* clickPageNextHandler:  
-Move to next page block
+> * clickCategoryHandler:   
+> You can choose category in the list page. Choose multiple category and confirm search, you get sorted result of your query. 
+> * clickOptionsHandler:
+> Display the search modes.
+> * clickSearchModeHandler :   
+> Choose a search mode that determines the order of display of recipes.
+> * checkInputHandler:
+> Check the input keyword for the search, and see if there should be any default values.
+> * clickSearchHandler:   
+> Confirm all search options and show corresponding result
+> * clickRecipeHandler:    
+> Redirect to corresponding recipe detail page.
+> * clickPagePreviousHandler:      
+> Move to previous page block
+> * clickPageNumberHandler:   
+> Move to clicked page
+> * clickPageNextHandler:  
+> Move to next page block
 
 #### 6. Detail Page -- Comment
-* onEdit:
-Edit comment.
+> * onEdit:
+> Edit comment.
 
 #### 7. My Page
 * onClickChangeImageButton:  
@@ -183,28 +184,24 @@ Confirm the changes in the setting tab.
 
 
 ### 2. Sub-Components
-#### Header
-* onClickLogo:  
-Redirect to main-page
-* onClickCategory:  
-Redirect to list-page of corresponding category
-* onClickLogoutButton:  
-Call backend api logout and redirect to main-page
-* onClickLoginButton:  
-Call backend api login and redirect to main-page
-* onClickSignupButton:  
-Redirect to signup page
-* onClickCreateButton:  
-Redirect to Create page
-* onClickSearchConfirm:  
-Redirect to list page with corresponding search query
+#### Navbar
+> * searchConfirm:  
+> Redirect to list page with corresponding search query
 
-### 3. Services
+### 3. Action creators
 #### 1. user-service
-+ sign_up : Call backend sign_up api, return result 
-+ sign_in : Call backend sign_in api, return result  
++ > signUp : Call backend sign_up api, return result 
++ > signIn : Call backend sign_in api, return result  
 + sign_out : Call backend sign_out api, return result 
-+ get_user_by_id : Call backend User api, return user
++ > getUser : Call backend User api, return user
+
+#### 2. recipe-service
+> + getRecipes: call backend api to get list of recipes
+> + getRecipe: call backend api to get a target recipe
+> + createRecipe: call backend api to post a recipe
+> + deleteRecipe: call backend api to delete a specific recipe
+> + getIngredients: call backend api to get all the ingredients
+> + getRandom: call backend api to get a random recipe
 + post_liked_recipe : Call backend post recipe api, return result
 + delete_liked_recipe : Call backend delete recipe api, return result 
 + post_setting_price  : Call backend post User api, return result (set user default price)
@@ -212,17 +209,25 @@ Redirect to list page with corresponding search query
 + get_liked_recipe  : Call backend get recipe api, return recipe
 + get_setting_price  : Call backend get User api, return user default price
 
-#### 2. recipe-service
-+ post_recipe, comment, reply : Call backend api (post the data), return result
-+ edit_recipe, comment, reply : Call backend api (edit the data), return result
-+ delete_recipe, comment, reply : Call backend api (delete the data), return result
-+ get_recipe, comment, reply : Call backend api, return recipe/comment/reply
+#### 3. comment-service
+> + getComments: call backend api to get list of comments
+> + addComment: call backend api to post a comment
+> + editComment: call backend api to put an edited comment
+> + deleteComment: call backend api to delete a comment
 
-#### 3. management-service
+#### 4. reply-service
+> + getReplies: call backend api to get list of replies for a comment
+> + getReplySet: call backend api to get??????
+> + addReply: call backend api to post a reply to a comment
+> + editReply: call backend api to put an edited reply
+> + deleteReply: call backend api to delete a reply
+
+#### 5. management-service
 + post_ingredient : Call backend api (post the data), return result
 + edit_ingredient : Call backend api (edit the data), return result
 + delete_ingredient : Call backend api (delete the data), return result
-+ get_ingredient : Call backend api, return ingredient
+
+
 ### Frontend relations
 - Relation between components
 ![Frontend Relation Schema](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_Relation_Schema.png)
@@ -231,20 +236,22 @@ Redirect to list page with corresponding search query
 ## Backend Design
 - Detailed specifications of API
 
-| Model | API | GET | POST | PUT | DELETE |
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| User | /signup | X | Create new user  | X | X |
-|  | /signin | X | Log in | X | X |
+| Model | API | GET | POST | PUT | DELETE | Implemented? |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | --- |
+| User | /signup | X | Create new user  | X | X | ✅ |
+|  | /signin | X | Log in | X | X | ✅ |
 |  | /signout | Log out  | X | X | X |
 |  | /user/:id | Get specific user | X | X | X |
-| Recipe | /recipe | Get recipes | Post recipe | X | X |
-|  | /recipe/:id | Get specified recipe | X | Modify specified recipe | Delete specified recipe |
-|  | /recipe/:id/comment | Get comments of specified recipe | Post comment to specified recipe | X | X |
+| Recipe | /recipe | X | Post recipe | X | X | ✅ |
+|  | /recipepage/ | Get all recipes | X | X | X | ✅ |
+|  | /recipe/:id | Get specified recipe | X | Modify specified recipe | Delete specified recipe | put not yet |
+|  | /recipe/:id/comment | Get comments of specified recipe | Post comment to specified recipe | X | X |✅ |
 | Ingredient | /ingredient | X | Post ingredient  | X | X |
-|  | /ingredient/:id | Get specified ingredient | X | Modify specified ingredient | Delete specified ingredient |
-| Comment | /comment/:id | Get specified comment | X | Modify specified comment | Delete specified comment |
-|  | /comment/:id/reply | Get replies of specified comment | Post reply to specified comment | X | X |
-| Reply | /reply/:id | Get specified reply | X | Modify specified reply | Delete specified reply |
+|  | /ingredient/:id | Get specified ingredient | X | Modify specified ingredient | Delete specified ingredient | put not yet |
+|  | /ingredient/  | Get all the ingredients | X | X | X | | ✅ |
+| Comment | /comment/:id | Get specified comment | X | Modify specified comment | Delete specified comment | ✅ |
+|  | /comment/:id/reply | Get replies of specified comment | Post reply to specified comment | X | X | ✅ |
+| Reply | /reply/:id | Get specified reply | X | Modify specified reply | Delete specified reply | ✅ |
 
 
 # Implementation plan (tentative)
