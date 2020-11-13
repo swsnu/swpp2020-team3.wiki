@@ -1,3 +1,9 @@
+# Document revision history
+Rev 1.0 -- initial version <br/>
+Rev 1.1 -- ~ Improved views, changed a few urls. <br/>
+&emsp; &emsp; &emsp;&ensp; ~ Added implementation details about meal-planner (url, views, controller, ...)
+&emsp; &emsp; &emsp;&ensp; ~ Fixed frontend algorithms to match our implementation (improved).
+
 # System architecture
 Major interfaces between components:
 ![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Deployment%20plan.png)
@@ -52,7 +58,7 @@ Major interfaces between components:
       - Displays the estimated price of the recipe based on the ingredients and quantities selected.
       - By clicking on the "Submit" button, the user can save a new recipe. The user will be redirected to the recipe detail page. 
 
-  5. `/recipe/:id` Display details of recipe 
+  5. `/detail-page/:id` Display details of recipe 
       - Displays the details of the selected recipe.
       - The details enclose the recipe ingredients, recipe making steps, recipe-related images.
       - In the side, the users can view the comments. The comments bar floats as the user scrolls up and down the page. The user can look at all the comments by clicking on the comment pages.
@@ -72,11 +78,18 @@ Major interfaces between components:
       - The user edits his/her information by clicking on the 'edit' button of each section.
       - The user can switch between sections by clicking on the tabs on the right.
 
-  8. `/list` Display list of recipes (search result) 
+  8. `/search` Display list of recipes (search result) 
       - Displays a list of recipes (main image and explanation) that satisfy the conditions the user previously inputted.
       - Each recipe is clickable and should redirect to the corresponding detail page.
       - The user can view more recipes by clicking on the pages at the bottom of the page. 
       - The user can decide the order of sorting of recipes (sorted from min price to max price, highest rating to lowest rating...)
+
+  9. `/meal-planner` Display the meal-planner page
+      - Display a weekly planner that allows you to add recipes to each day and plan a meal schedule for the week.
+      - You can add up to 10 meals per day.
+      - Each recipe is clickable and should redirect to the corresponding detail page.
+      - The user can add a recipe to each day by clicking on the + button.
+      - Users can also add a recipe to a day by clicking on the + button in the detail-recipe page.
 
 ## Controller
 ![models-view-controller](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/models.png) 
@@ -84,7 +97,7 @@ Major interfaces between components:
 - The above diagram represents the model-view-controller relationship of the website.  
 - What is written above the arrow represents the data that the user sends to the server.   
 - What is written below is the data that the server sends back to the user along with a HTTP response.
-
+- What is colored in blue are those that are implemented. (Will remove at deployment)
 
 # Design details
 
@@ -97,64 +110,62 @@ Major interfaces between components:
 ### 1. Components
 
 #### 1. Sign up <br/>
-  - onClickSignButton:   
+  - onClickSubmit:   
  call backend sign up api and make a new user. If successful, redirect to main page.
 
 #### 2. Log In
-  -  onClickLoginButton:   
+  -  onClickSubmit:   
 call backend sign in api. If authenticated successfully, change state accordingly and redirect to main page. If not, alert!
 
 #### 3. Create Page
-* onClickCreateSubmitButton:   
+* submitHandler:   
 Create a new recipe. Send create-recipe data to server to update the server database. Redirect to newly created recipe page.
-* onClickAddstepButton:  
+* addStepHandler:  
 Add a new step in Create Page. New Description(Text) and Image field created.
-* onClickCreateIngredientSelect:   
-Search the typed ingredient in the server database and show the result. The user select the ingredient shown.
+* deleteStepHandler:
+Delete an added step in Create Page. Text and image field are removed.
+* addSelectedIngredientHandler:   
+Search the typed ingredient in the server database and show the result. The user select the ingredient shown. The total price should reflect the change.
+* deleteSelectedIngredientHandler:
+Delete the added ingredient. The total price should reflect the change.
+* addIngredientQuantity:
+Type the quantity needed for each ingredient added. The total price should reflect the change.
+* onClickChangeColor:
+Add and remove the tags for each recipe. The button will change colors: a darker shade for selected, and a lighter shade for deselected.
+* inputHandler:
+Allow user to type in description for each step.
+* imageHandler:
+Allow user to upload image for each step.
+* thumbnailHandler:
+Allow user to upload image for the thumbnail of the recipe.
 
 #### 4. Main Page
-* onClickRandomRecipeImage:   
-In main page, we show daily random recipe for users. If user click the image/division, redirect to corresponding recipe detail page.
-* onClickCreateRecipeImage:   
+* toCreateHandler:   
 Redirect to create recipe page.
-* onClickRandomRecipeImage:   
-In main page, we show recommended recipe for users. If user click the image/division, redirect to corresponding recipe detail page.
 
 #### 5. List Page
-* onClickCategoryHandler:   
+* clickCategoryHandler:   
 You can choose category in the list page. Choose multiple category and confirm search, you get sorted result of your query. 
-* onClickSearchOptionsHandler:   
-Click this button. Search options like 'recent', 'most viewed', etc will be shown
-* onClickSelectModeSearchHandler:   
-Select the search option shown above. Corresponding result will be rendered 
-* onClickSearchConfirmHandler:   
+* clickOptionsHandler:
+Display the search modes.
+* clickSearchModeHandler :   
+Choose a search mode that determines the order of display of recipes.
+* checkInputHandler:
+Check the input keyword for the search, and see if there should be any default values.
+* clickSearchHandler:   
 Confirm all search options and show corresponding result
-* onClickRecipeHandler:    
+* clickRecipeHandler:    
 Redirect to corresponding recipe detail page.
-* onClickListPagePreviousHandler:      
+* clickPagePreviousHandler:      
 Move to previous page block
-* onClickListPageNumberHandler:   
+* clickPageNumberHandler:   
 Move to clicked page
-* onClickListPageNextHandler:  
+* clickPageNextHandler:  
 Move to next page block
 
-#### 6. Detail Page
-* onClickCreateCommentButton:  
-Create a new comment
-* onClickEditCommentButton:  
-Edit a comment
-* onClickDeleteCommentButton:  
-Delete a chosen comment 
-* onClickRatingConfirmButton:  
-Confirm your rating of the recipe
-* onClickCommentPageNumber:  
-Move to clicked comment page
-* onClickCreateReplyButton:  
-Create a reply(comment of comment)
-* onClickEditReplyButton:  
-Edit a chosen reply
-* onClickDeleteReplyButton:  
-Delete a chosen reply
+#### 6. Detail Page -- Comment
+* onEdit:
+Edit comment.
 
 #### 7. My Page
 * onClickChangeImageButton:  
@@ -165,6 +176,10 @@ There are list of tabs in my-page (My-profile, liked recipes, settings, Scrapped
 Redirect to corresponding recipe detail page
 * onClickSettingConfirmButton:  
 Confirm the changes in the setting tab.
+
+
+### 8. Meal-planner page
+**TODO**
 
 
 ### 2. Sub-Components
@@ -279,8 +294,6 @@ Since Cucumber automatically maps user stories into tests for users and provides
 - Acceptance Testing: Cucumber
 - Integration Testing: Travis CI
 
-# Document revision history
-Rev 1.0 -- initial version
 
 ### Look at examples of other team ([design_example](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning-examples/Design_and_Planning_example.pdf), [기완팀](https://github.com/swsnu/swpp2019-team8/wiki/Design-and-Planning-Document))
 ### Refer to the markdown page provided: [design-and-planning](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning.md)
