@@ -255,23 +255,25 @@ Confirm the changes in the setting tab.
 
 
 # Implementation plan (tentative)
+Overview: <br/>
 
-| Feature | Difficulties (1~5) | Times (days) | Sprint | Person | Challenge |
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Sign up | 1 | 1| 2 | (김현수) | |
-| Main page | 1 | 1 | 2 | 권지웅 | |
-| Recipe list | 1 | 1 | 2 | 김훈 | |
-| Create recipe | 1 |1| 2 | 김현수 | | 
-| Comment | 2 | 4 | 3 | (김기덕) | |
-| Recipe detail | 1 |1| 2|김기덕 | | 
-| Retrieve ingredients | 3 | 5 | 3 | (김훈, 김현수) | |
-| Seed the database | 1 | 2 | 3 | (김기덕, 권지웅) | |
+| Feature | Difficulties (1~5) | Times (days) | Sprint | Person | Comments | Implemented? |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | -- |
+| Sign up | 1 | 1| 2 | 김현수 | | 🚧 |
+| Main page | 2 | 1 | 2 | 권지웅 | | ✅ |
+| Recipe list | 4 | 1 | 2 | 김훈 | | ✅ |
+| Create recipe | 4 |1| 2 | 김현수 | ✅ | 
+| Comment | 2 | 4 | 3 | 김기덕 | ✅ |
+| Recipe detail | 3 |1| 2|김기덕 | ✅ | 
+| Retrieve ingredients | 1 | 5 | 3 | 김현수 | ✅ |
+| Seed the database | 1 | 2 | 3 | 김기덕 | ✅ |
+| Crawl for ingredients | 3 | 4 | (?) | |
 | (ML) Recommend article | 4 | 6 | (all?) | The frontend and backend must work well |
-| Board implementation | 3 | 7 | 3 | (권지웅, 김현수) | |
-| Alert feature | 3 | 6 | 3 | (김기덕, 김훈) | |
-| Testing | 2 | 10 | all | all | In particular, at the end of each sprint, we will assure min 90% coverage |
-| Design | 2 | 10 | 4 | (권지웅 +alpha) | |
-| Additional features | ? | 10 | 5 | - | adding login via social media,  |
+| My page | 4 | 7 | 4 | (?) | |
+| Meal planner | 4 | 7 | 4 | (?) | |
+| Testing | 2 | 10 | all | all | In particular, at the end of each sprint, we will assure min 90% coverage |🚧 |
+| Design | 3 | 10 | 4 | 권지웅 | | 🚧 |
+| Additional features | ? | 10 | 5 | - | adding login via social media, boards, alerts...  | 🚧 |
 
 Above is a table for the implementation plan of our project.<br/>
 The assignment of the members to the task is tentative and is subject to change. The number of tasks and even some tasks' content can also be modified during future sprints. <br/>
