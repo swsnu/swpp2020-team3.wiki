@@ -6,12 +6,12 @@ Rev 1.1 -- ~ Improved views, changed a few urls. <br/>
 &emsp; &emsp; &emsp;&ensp; ~ Made documentation reflect our progress: those that are blockquoted are implemented. The others are TODOs.
 
 # System architecture
-Major interfaces between components:
-![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Deployment%20plan.png)
-
+Major interfaces between components: <br/>
+<img width="550" alt="Deployment plan" src="https://user-images.githubusercontent.com/60267222/99091276-02508e80-2613-11eb-97b3-6d83c0d07ed2.png">
 ## Models 
 - Relational schema:
-![ER DIAGRAM](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Backend_model.PNG)  
+<img width='700' alt='relational model' src='https://user-images.githubusercontent.com/60267222/99091240-f664cc80-2612-11eb-953e-6f232638f702.PNG'>
+
 
 - The arrows represent the foreign-key relationship between the tables.  
 - The "id" field, which is not represented in the models are the primary key of each table.  
@@ -24,46 +24,47 @@ Major interfaces between components:
 
 
 ## Views 
-- UI for view design
-![](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/TotalOverview.png)
+- UI for view design <br/>
+<img width="842" alt="UI_Overview" src="https://user-images.githubusercontent.com/60267222/99091609-75f29b80-2613-11eb-82e4-cfad2a7fb382.png"> <br/>
+
 - Functionality and requirements for each page:
   1. `/signup`: Signup 
-      - Sign up a new user
-      - User inputs: 'name', 'id', 'email', 'password'.
+      > - Sign up a new user
+      > - User inputs: 'name', 'id', 'email', 'password'.
       - Confirm for password and send verification to the email.
       - User will be automatically signed in after the signup process.
       - Upon verification, user can use the notification feature. (Get alerts via email...)
    
   2. `/login`: Log in 
-      - Log in an already registered user
-      - User inputs: 'id', 'password'.
-      - If the credentials are authenticated, log in and redirect to `/main-page`
+      > - Log in an already registered user
+      > - User inputs: 'id', 'password'.
+      > - If the credentials are authenticated, log in and redirect to `/main-page`
       - Else, alert the user that the credentials are false/unregistered and redirect to `/signup`
  
-  3. `/main-page`: Main page 
-      - Displays the 'recipe of the day'.
-      - Displays list of recipes of each category.
-      - [optional] user input: a keyword to search with (tags, title, author name...)
-      - [optional] user input: price range in which the user wants the recipes to be
-      - By clicking the "Create" button, the user is redirected to the `/create` page.
-      - By clicking anywhere on a recipe (title, or image), the user is redirected to the corresponding `/recipe/:id` page.
+  3. `/main-page`: Main page  
+      > - Displays the 'recipe of the day'.  
+      > - Displays list of recipes of each category.  
+      > - [optional] user input: a keyword to search with (tags, title, author name...)
+      > - [optional] user input: price range in which the user wants the recipes to be
+      > - By clicking the "Create" button, the user is redirected to the `/create` page.
+      > - By clicking anywhere on a recipe (title, or image), the user is redirected to the corresponding `/recipe/:id` page.
 
   4. `/create` Create new recipe 
-      - Allows the user to create a new recipe.
-      - User input: 'recipe title', 'recipe cooking time', 
-      - User selects: 'ingredients-type', 'ingredients-quantity'
-      - [optional for each step added] Allows the user to add images for each step of the recipe. 
-      - [mandatory for each step added] User must input explanations for each step added. 
-      - By clicking on the "Add a new step", the user can add a new step (a pair of image-upload and explanation-space).
-      - By clicking on the appropriate category buttons, the user can select which category the recipe will fit in. 
-      - Displays the estimated price of the recipe based on the ingredients and quantities selected.
-      - By clicking on the "Submit" button, the user can save a new recipe. The user will be redirected to the recipe detail page. 
+      > - Allows the user to create a new recipe.
+      > - User input: 'recipe title', 'recipe cooking time', 
+      > - User selects: 'ingredients-type', 'ingredients-quantity'
+      > - [optional for each step added] Allows the user to add images for each step of the recipe. 
+      > - [mandatory for each step added] User must input explanations for each step added. 
+      > - By clicking on the "Add a new step", the user can add a new step (a pair of image-upload and explanation-space).
+      > - By clicking on the appropriate category buttons, the user can select which category the recipe will fit in. 
+      > - Displays the estimated price of the recipe based on the ingredients and quantities selected.
+      > - By clicking on the "Submit" button, the user can save a new recipe. The user will be redirected to the recipe detail page. 
 
   5. `/detail-page/:id` Display details of recipe 
-      - Displays the details of the selected recipe.
-      - The details enclose the recipe ingredients, recipe making steps, recipe-related images.
-      - In the side, the users can view the comments. The comments bar floats as the user scrolls up and down the page. The user can look at all the comments by clicking on the comment pages.
-      - The user can add a comment and edit, delete a comment that the user made. 
+      > - Displays the details of the selected recipe.
+      > - The details enclose the recipe ingredients, recipe making steps, recipe-related images.
+      > - In the side, the users can view the comments. The comments bar floats as the user scrolls up and down the page. The user can look at all the comments by clicking on the comment pages.
+      > - The user can add a comment and edit, delete a comment that the user made. 
 
   6. `/recipe/:id/edit` Edit recipe details 
       - Allows the user to edit a user-written recipe.
@@ -80,10 +81,10 @@ Major interfaces between components:
       - The user can switch between sections by clicking on the tabs on the right.
 
   8. `/search` Display list of recipes (search result) 
-      - Displays a list of recipes (main image and explanation) that satisfy the conditions the user previously inputted.
-      - Each recipe is clickable and should redirect to the corresponding detail page.
-      - The user can view more recipes by clicking on the pages at the bottom of the page. 
-      - The user can decide the order of sorting of recipes (sorted from min price to max price, highest rating to lowest rating...)
+      > - Displays a list of recipes (main image and explanation) that satisfy the conditions the user previously inputted.
+      > - Each recipe is clickable and should redirect to the corresponding detail page.
+      > - The user can view more recipes by clicking on the pages at the bottom of the page. 
+      > - The user can decide the order of sorting of recipes (sorted from min price to max price, highest rating to lowest rating...)
 
   9. `/meal-planner` Display the meal-planner page
       - Display a weekly planner that allows you to add recipes to each day and plan a meal schedule for the week.
@@ -93,7 +94,7 @@ Major interfaces between components:
       - Users can also add a recipe to a day by clicking on the + button in the detail-recipe page.
 
 ## Controller
-![models-view-controller](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/models.png) 
+![Graphs for wiki docs](https://user-images.githubusercontent.com/60267222/99093599-09c56700-2616-11eb-8d2e-0c1dac7e3718.png)
    
 - The above diagram represents the model-view-controller relationship of the website.  
 - What is written above the arrow represents the data that the user sends to the server.   
@@ -256,13 +257,14 @@ Confirm the changes in the setting tab.
 
 # Implementation plan (tentative)
 Overview: <br/>
+![sprint_plan](https://user-images.githubusercontent.com/60267222/99095485-878a7200-2618-11eb-89ed-557d9e2cc22b.png)
 
 | Feature | Difficulties (1~5) | Times (days) | Sprint | Person | Comments | Implemented? |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | -- |
 | Sign up | 1 | 1| 2 | 김현수 | | 🚧 |
 | Main page | 2 | 1 | 2 | 권지웅 | | ✅ |
 | Recipe list | 4 | 1 | 2 | 김훈 | | ✅ |
-| Create recipe | 4 |1| 2 | 김현수 | ✅ | 
+| Create recipe | 4 |1| 2 | 김현수 | | ✅ | 
 | Comment | 2 | 4 | 3 | 김기덕 | | ✅ |
 | Recipe detail | 3 |1| 2|김기덕 | | ✅ | 
 | Retrieve ingredients | 1 | 5 | 3 | 김현수 | | ✅ |
