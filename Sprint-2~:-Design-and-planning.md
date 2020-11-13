@@ -263,10 +263,10 @@ Overview: <br/>
 | Main page | 2 | 1 | 2 | 권지웅 | | ✅ |
 | Recipe list | 4 | 1 | 2 | 김훈 | | ✅ |
 | Create recipe | 4 |1| 2 | 김현수 | ✅ | 
-| Comment | 2 | 4 | 3 | 김기덕 | ✅ |
-| Recipe detail | 3 |1| 2|김기덕 | ✅ | 
-| Retrieve ingredients | 1 | 5 | 3 | 김현수 | ✅ |
-| Seed the database | 1 | 2 | 3 | 김기덕 | ✅ |
+| Comment | 2 | 4 | 3 | 김기덕 | | ✅ |
+| Recipe detail | 3 |1| 2|김기덕 | | ✅ | 
+| Retrieve ingredients | 1 | 5 | 3 | 김현수 | | ✅ |
+| Seed the database | 1 | 2 | 3 | 김기덕 | | ✅ |
 | Crawl for ingredients | 3 | 4 | (?) | |
 | (ML) Recommend article | 4 | 6 | (all?) | The frontend and backend must work well |
 | My page | 4 | 7 | 4 | (?) | |
