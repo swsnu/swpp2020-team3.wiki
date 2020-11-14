@@ -25,7 +25,8 @@ Major interfaces between components: <br/>
 
 ## Views 
 - UI for view design <br/>
-<img width="842" alt="UI_Overview" src="https://user-images.githubusercontent.com/60267222/99091609-75f29b80-2613-11eb-82e4-cfad2a7fb382.png"> <br/>
+<img width="857" alt="General_overview" src="https://user-images.githubusercontent.com/60267222/99143035-c1518c00-269d-11eb-9d96-6231f8917cf4.png">
+
 
 - Functionality and requirements for each page:
   1. `/signup`: Signup 
@@ -106,7 +107,7 @@ Major interfaces between components: <br/>
 ## Frontend Design
 ### Frontend components
 - Containers, components and actioncreators
-![Frontend Components](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_component.png)
+<img width="776" alt="Screen Shot 2020-11-14 at 17 24 45" src="https://user-images.githubusercontent.com/60267222/99143095-4c328680-269e-11eb-8a2b-b8965584574a.png">
 
 ### Frontend algorithms
 ### 1. Components
@@ -231,7 +232,7 @@ Confirm the changes in the setting tab.
 
 ### Frontend relations
 - Relation between components
-![Frontend Relation Schema](https://github.com/swsnu/swpp2020-team3/blob/master/Photos/Frontend_Relation_Schema.png)
+![Frontend_relation](https://user-images.githubusercontent.com/60267222/99143076-1f7e6f00-269e-11eb-9467-f6504ff33989.png)
 
 
 ## Backend Design
