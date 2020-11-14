@@ -182,7 +182,11 @@ Confirm the changes in the setting tab.
 
 
 ### 8. Meal-planner page
-**TODO**
+* onClickGenerateMealPlan: <br/>
+Generate a meal plan on click by ML.
+* onClickAddRecipeToDay: <br/>
+Drag to corresponding day.
+
 
 
 ### 2. Sub-Components
