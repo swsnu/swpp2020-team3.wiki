@@ -310,5 +310,3 @@ Since Cucumber automatically maps user stories into tests for users and provides
 - Acceptance Testing: Cucumber
 - Integration Testing: Travis CI
 
-
-### Refer to the markdown page provided: [design-and-planning](https://github.com/swsnu/swppfall2020/blob/master/project/design-and-planning.md)
