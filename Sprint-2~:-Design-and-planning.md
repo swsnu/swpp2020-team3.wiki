@@ -4,6 +4,7 @@ Rev 1.1 -- ~ Improved views, changed a few urls. <br/>
 &emsp; &emsp; &emsp;&ensp; ~ Added implementation details about meal-planner (url, views, controller, ...) <br/>
 &emsp; &emsp; &emsp;&ensp; ~ Fixed frontend algorithms to match our implementation (improved). <br/>
 &emsp; &emsp; &emsp;&ensp; ~ Made documentation reflect our progress: those that are blockquoted are implemented. The others are TODOs.
+Rev 1.2 -- 
 
 # System architecture
 Major interfaces between components: <br/>
