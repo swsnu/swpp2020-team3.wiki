@@ -3,15 +3,18 @@ Rev 1.0 -- initial version <br/>
 Rev 1.1 -- ~ Improved views, changed a few urls. <br/>
 &emsp; &emsp; &emsp;&ensp; ~ Added implementation details about meal-planner (url, views, controller, ...) <br/>
 &emsp; &emsp; &emsp;&ensp; ~ Fixed frontend algorithms to match our implementation (improved). <br/>
-&emsp; &emsp; &emsp;&ensp; ~ Made documentation reflect our progress: those that are blockquoted are implemented. The others are TODOs.
-Rev 1.2 -- 
+&emsp; &emsp; &emsp;&ensp; ~ Made documentation reflect our progress: those that are blockquoted are implemented. The others are TODOs. <br/>
+Rev 1.2 -- ~ Modified controller schema accordingly. <br/>
+&emsp; &emsp; &emsp;&ensp; ~ Fixed database schema according to the changes. <br/>
+&emsp; &emsp; &emsp;&ensp; ~ Edit url for edit-page and added url for my-page. <br/>
+&emsp; &emsp; &emsp;&ensp; ~ Fixed frontend components according to the changes. <br/>
 
 # System architecture
 Major interfaces between components: <br/>
 <img width="550" alt="Deployment plan" src="https://user-images.githubusercontent.com/60267222/99091276-02508e80-2613-11eb-97b3-6d83c0d07ed2.png">
 ## Models 
-- Relational schema:
-<img width='700' alt='relational model' src='https://user-images.githubusercontent.com/60267222/99091240-f664cc80-2612-11eb-953e-6f232638f702.PNG'>
+- Database schema:
+<img width='700' alt='relational model' src='https://user-images.githubusercontent.com/60267222/100478271-01991b80-312e-11eb-9279-4e31bf4ac46b.png'>
 
 
 - The arrows represent the foreign-key relationship between the tables.  
@@ -68,7 +71,7 @@ Major interfaces between components: <br/>
       > - In the side, the users can view the comments. The comments bar floats as the user scrolls up and down the page. The user can look at all the comments by clicking on the comment pages.
       > - The user can add a comment and edit, delete a comment that the user made. 
 
-  6. `/recipe/:id/edit` Edit recipe details 
+  6. `/edit/:id` Edit recipe details 
       - Allows the user to edit a user-written recipe.
       - Similar to the create page, except that the default values of all the editable components are the original recipe.
       - By clicking on the 'Submit' button, the user can save the changes made.
@@ -95,20 +98,25 @@ Major interfaces between components: <br/>
       - The user can add a recipe to each day by clicking on the + button.
       - Users can also add a recipe to a day by clicking on the + button in the detail-recipe page.
 
+  10. `/user/:id` Display my page
+      - Display my profile, liked articles, scrapped articles, written articles, followers and following in tabs.
+      - You can switch between the tabs by clicking on the label.
+
+
 ## Controller
-![Graphs for wiki docs](https://user-images.githubusercontent.com/60267222/99093599-09c56700-2616-11eb-8d2e-0c1dac7e3718.png)
+![image](https://user-images.githubusercontent.com/60267222/100477164-e4168280-312a-11eb-9319-4862a8ee6d5a.png)
    
 - The above diagram represents the model-view-controller relationship of the website.  
 - What is written above the arrow represents the data that the user sends to the server.   
 - What is written below is the data that the server sends back to the user along with a HTTP response.
-- What is colored in blue are those that are implemented. (Will remove at deployment)
 
 # Design details
 
 ## Frontend Design
 ### Frontend components
 - Containers, components and actioncreators
-<img width="776" alt="Screen Shot 2020-11-14 at 17 24 45" src="https://user-images.githubusercontent.com/60267222/99143095-4c328680-269e-11eb-8a2b-b8965584574a.png">
+<img width="729" alt="Screen Shot 2020-11-28 at 4 07 06" src="https://user-images.githubusercontent.com/60267222/100478649-2fcb2b00-312f-11eb-8ca4-60786c008328.png">
+
 
 ### Frontend algorithms
 ### 1. Components
@@ -182,11 +190,17 @@ Redirect to corresponding recipe detail page
 Confirm the changes in the setting tab.
 
 
-### 8. Meal-planner page
-* onClickGenerateMealPlan: <br/>
-Generate a meal plan on click by ML.
-* onClickAddRecipeToDay: <br/>
-Drag to corresponding day.
+#### 8. Meal-planner page
+* onClickGenerateML: <br/>
+Generate a meal plan (of all days) on click by ML.
+* onClickGenerateSingleML: <br/>
+Generate a meal plan (of a single days) on click by ML.
+* onClickSubmit: <br/>
+Save ml order.
+* onClickChangeNumOfDays: <br/>
+Change number of days one wants to generate ML for.
+* onDragEnd: <br/>
+Handle all drag-n`-drop actions.
 
 
 
@@ -234,10 +248,15 @@ Drag to corresponding day.
 + edit_ingredient : Call backend api (edit the data), return result
 + delete_ingredient : Call backend api (delete the data), return result
 
+#### 6. meal-planner
++ onClickGenerateML: Call backend api (generate ml recipes for all requested days), return result
++ onClickGenerateSingleML: Call backend api (generate ml recipes for a single day - three meals), return result
++ onClickSubmit: Send data via backend api to save ml order.
+
 
 ### Frontend relations
 - Relation between components
-![Frontend_relation](https://user-images.githubusercontent.com/60267222/99143076-1f7e6f00-269e-11eb-9467-f6504ff33989.png)
+![image](https://user-images.githubusercontent.com/60267222/100479392-6a35c780-3131-11eb-8dee-258471488cdb.png)
 
 
 ## Backend Design
@@ -247,14 +266,14 @@ Drag to corresponding day.
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | --- |
 | User | /signup | X | Create new user  | X | X | ✅ |
 |  | /signin | X | Log in | X | X | ✅ |
-|  | /signout | Log out  | X | X | X |
-|  | /user/:id | Get specific user | X | X | X |
+|  | /signout | Log out  | X | X | X | ✅  |
+|  | /user/:id | Get specific user | X | X | X | ✅ |
 | Recipe | /recipe | X | Post recipe | X | X | ✅ |
 |  | /recipepage/ | Get all recipes | X | X | X | ✅ |
-|  | /recipe/:id | Get specified recipe | X | Modify specified recipe | Delete specified recipe | put not yet |
+|  | /recipe/:id | Get specified recipe | X | Modify specified recipe | Delete specified recipe | ✅ |
 |  | /recipe/:id/comment | Get comments of specified recipe | Post comment to specified recipe | X | X |✅ |
-| Ingredient | /ingredient | X | Post ingredient  | X | X |
-|  | /ingredient/:id | Get specified ingredient | X | Modify specified ingredient | Delete specified ingredient | put not yet |
+| Ingredient | /ingredient | X | Post ingredient  | X | X | ✅ |
+|  | /ingredient/:id | Get specified ingredient | X | Modify specified ingredient | Delete specified ingredient | ✅ |
 |  | /ingredient/  | Get all the ingredients | X | X | X | | ✅ |
 | Comment | /comment/:id | Get specified comment | X | Modify specified comment | Delete specified comment | ✅ |
 |  | /comment/:id/reply | Get replies of specified comment | Post reply to specified comment | X | X | ✅ |
@@ -267,32 +286,31 @@ Overview: <br/>
 
 | Feature | Difficulties (1~5) | Times (days) | Sprint | Person | Comments | Implemented? |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | -- |
-| Sign up | 1 | 1| 2 | 김현수 | | 🚧 |
+| Sign up and authentication | 1 | 5 | 2+4 | 김현수 + 김기덕 | Activate account upon signup, no access to certain pages without login...| ✅ |
 | Main page | 2 | 1 | 2 | 권지웅 | | ✅ |
 | Recipe list | 4 | 1 | 2 | 김훈 | | ✅ |
-| Create recipe | 4 |1| 2 | 김현수 | | ✅ | 
+| Create recipe | 4 |3| 2 | 김현수 | | ✅ | 
+| Edit recipe | 4 | 3 | 4 | 김현수 | | ✅ | 
 | Comment | 2 | 4 | 3 | 김기덕 | | ✅ |
-| Recipe detail | 3 |1| 2|김기덕 | | ✅ | 
-| Retrieve ingredients | 1 | 5 | 3 | 김현수 | | ✅ |
-| Seed the database | 1 | 2 | 3 | 김기덕 | | ✅ |
-| Crawl for ingredients | 3 | 4 | (?) | |
-| (ML) Recommend article | 4 | 6 | (all?) | The frontend and backend must work well |
-| My page | 4 | 7 | 4 | (?) | |
-| Meal planner | 4 | 7 | 4 | (?) | |
-| Testing | 2 | 10 | all | all | In particular, at the end of each sprint, we will assure min 90% coverage |🚧 |
+| Recipe detail | 3 | 1 | 2 | 김기덕 | | ✅ | 
+| Seed the database | 1 | 2 | 3+5 | 전체 | | 🚧 |
+| Crawl for ingredients | 3 | 1 | 4 |  김현수 | | ✅ |
+| (ML) Recommend article | 4 | 1 | 4 | 권지웅 | The frontend and backend must work well | ✅ |
+| My page | 4 | 5 | 4 | 김훈 | | ✅ |
+| Meal planner | 4 | 7 | 4 | 김현수 | | ✅ |
+| Testing | 2 | 10 | all | all | In particular, at the end of each sprint, we will assure min 90% coverage | 🚧 |
 | Design | 3 | 10 | 4 | 권지웅 | | 🚧 |
 | Additional features | ? | 10 | 5 | - | adding login via social media, boards, alerts...  | 🚧 |
 
 Above is a table for the implementation plan of our project.<br/>
 The assignment of the members to the task is tentative and is subject to change. The number of tasks and even some tasks' content can also be modified during future sprints. <br/>
 The tasks are also somewhat ordered in matter of dependencies, i.e. those who come first should be implemented in order to implement the latter ones. <br/>
-We plan on finishing our basic frontend, backend implementation [up to the (ML) part in the table] until the mid-presentation.
 
 ### Possible risks:
-- Crawling for ingredients could be harder than expected. <br/>
-We would have to consider many things, for example: don't retrieve the same product but with different quantities, there could be many measuring units...
+- Making a recipe for the users can be pretty difficult. <br/>
+We may have a problem with users who want to make a recipe with their own ingredients (not the ingredients that we offer). This is caused because of the absence of "normalized_price" that we need to calculate the price of a meal. We opted for the user entering in the price of the ingredient.
 - Basic features are too simple. (The main idea could be too simple for the purpose of this class...) <br/>
-> We plan on finishing the basic implementation as soon as possible and jump into additional features such as the "board" feature, "alert" features... Hopefully we would finish all basic implementation by the beginning of the first week of sprint 3, and finish the additional features by beginning of sprint 4.
+> Even though we planned on finishing the implementation a bit early in order to implement new features, we chose not to and consolidate the already-implemented features instead. We will try to make them as bug-free as possible.
 
 # Testing plan
 
