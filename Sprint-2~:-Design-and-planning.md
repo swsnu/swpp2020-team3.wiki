@@ -10,7 +10,7 @@ Rev 1.2 -- ~ Modified controller schema accordingly. <br/>
 
 # System architecture
 Major interfaces between components: <br/>
-<img width="550" alt="Deployment plan" src="https://user-images.githubusercontent.com/60267222/99091276-02508e80-2613-11eb-97b3-6d83c0d07ed2.png">
+<img width="585" alt="Screen Shot 2020-11-28 at 6 36 07" src="https://user-images.githubusercontent.com/60267222/100485599-04067000-3144-11eb-82d7-66d17516c2c6.png">
 ## Models 
 - Database schema:
 <img width='700' alt='relational model' src='https://user-images.githubusercontent.com/60267222/100478271-01991b80-312e-11eb-9279-4e31bf4ac46b.png'>
@@ -18,6 +18,7 @@ Major interfaces between components: <br/>
 
 - The arrows represent the foreign-key relationship between the tables.  
 - The "id" field, which is not represented in the models are the primary key of each table.  
+- Uses PostgreSQL.
 - The following is the relationship between the tables: <br/>
   - Recipe --> Ingredient: many-to-many relationship <br/>
   - Recipe --> ImageModel: one-to-many relationship <br/>
