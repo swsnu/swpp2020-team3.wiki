@@ -5,9 +5,8 @@ Rev 1.1 -- ~ Improved views, changed a few urls. <br/>
 &emsp; &emsp; &emsp;&ensp; ~ Fixed frontend algorithms to match our implementation (improved). <br/>
 &emsp; &emsp; &emsp;&ensp; ~ Made documentation reflect our progress: those that are blockquoted are implemented. The others are TODOs. <br/>
 Rev 1.2 -- ~ Modified controller schema accordingly. <br/>
-&emsp; &emsp; &emsp;&ensp; ~ Fixed database schema according to the changes. <br/>
-&emsp; &emsp; &emsp;&ensp; ~ Edit url for edit-page and added url for my-page. <br/>
-&emsp; &emsp; &emsp;&ensp; ~ Fixed frontend components according to the changes. <br/>
+&emsp; &emsp; &emsp;&ensp; ~  Fixed frontend components, database schema, action-creators, frontend relations, progress of backend relations and implementation plan according to the changes. <br/>
+&emsp; &emsp; &emsp;&ensp; ~ Update progress. <br/>
 
 # System architecture
 Major interfaces between components: <br/>
@@ -36,15 +35,15 @@ Major interfaces between components: <br/>
   1. `/signup`: Signup 
       > - Sign up a new user
       > - User inputs: 'name', 'id', 'email', 'password'.
-      - Confirm for password and send verification to the email.
-      - User will be automatically signed in after the signup process.
-      - Upon verification, user can use the notification feature. (Get alerts via email...)
+      > - Confirm for password and send verification to the email.
+      > - User will be automatically signed in after the signup process.
+      > - Upon verification, user can use the notification feature. (Get alerts via email...)
    
   2. `/login`: Log in 
       > - Log in an already registered user
       > - User inputs: 'id', 'password'.
       > - If the credentials are authenticated, log in and redirect to `/main-page`
-      - Else, alert the user that the credentials are false/unregistered and redirect to `/signup`
+      > - Else, alert the user that the credentials are false/unregistered and redirect to `/signup`
  
   3. `/main-page`: Main page  
       > - Displays the 'recipe of the day'.  
@@ -72,18 +71,18 @@ Major interfaces between components: <br/>
       > - The user can add a comment and edit, delete a comment that the user made. 
 
   6. `/edit/:id` Edit recipe details 
-      - Allows the user to edit a user-written recipe.
-      - Similar to the create page, except that the default values of all the editable components are the original recipe.
-      - By clicking on the 'Submit' button, the user can save the changes made.
+      > - Allows the user to edit a user-written recipe.
+      > - Similar to the create page, except that the default values of all the editable components are the original recipe.
+      > - By clicking on the 'Submit' button, the user can save the changes made.
       - By clicking on the 'Cancel' button, the user can go back to the previous page visited.
       - By clicking on the 'Preview' button, the user can preview how his/her input will appear on the screen.
       - By clicking on the 'Delete' button, the user can delete the currently displayed recipe. The user will be redirected to the previous page.
 
-  7. `/my-page` Display My page 
-      - Allows the user to edit his/her personal information and set default values for the prices.
-      - The user can also view the list of scrapped articles and liked articles.
-      - The user edits his/her information by clicking on the 'edit' button of each section.
-      - The user can switch between sections by clicking on the tabs on the right.
+  7. `/user/:id` Display My page 
+      > - Allows the user to edit his/her personal information and set default values for the prices.
+      > - The user can also view the list of scrapped articles and liked articles.
+      > - The user edits his/her information by clicking on the 'edit' button of each section.
+      > - The user can switch between sections by clicking on the tabs on the right.
 
   8. `/search` Display list of recipes (search result) 
       > - Displays a list of recipes (main image and explanation) that satisfy the conditions the user previously inputted.
@@ -92,15 +91,11 @@ Major interfaces between components: <br/>
       > - The user can decide the order of sorting of recipes (sorted from min price to max price, highest rating to lowest rating...)
 
   9. `/meal-planner` Display the meal-planner page
-      - Display a weekly planner that allows you to add recipes to each day and plan a meal schedule for the week.
-      - You can add up to 10 meals per day.
-      - Each recipe is clickable and should redirect to the corresponding detail page.
-      - The user can add a recipe to each day by clicking on the + button.
-      - Users can also add a recipe to a day by clicking on the + button in the detail-recipe page.
-
-  10. `/user/:id` Display my page
-      - Display my profile, liked articles, scrapped articles, written articles, followers and following in tabs.
-      - You can switch between the tabs by clicking on the label.
+      > - Display a weekly planner that allows you to add recipes to each day and plan a meal schedule for the week.
+      > - You can add up to 7 meals per day.
+      > - Each recipe is clickable and should redirect to the corresponding detail page.
+      > - The user can drag a recipe to each day from the list of scrapped recipes.
+      > - Users can also add a day to the planner by clicking on the + button.
 
 
 ## Controller
@@ -180,13 +175,13 @@ Major interfaces between components: <br/>
 > Edit comment.
 
 #### 7. My Page
-* onClickChangeImageButton:  
-Change the profile image
-* onClickTabList:   
+> * onClickChangeImageButton:  
+> Change the profile image
+> * onClickTabList:   
 There are list of tabs in my-page (My-profile, liked recipes, settings, Scrapped recipes) Move to corresponding tab by clicking.
-* onClickLikedRecipeImage:  
+> * onClickLikedRecipeImage:  
 Redirect to corresponding recipe detail page
-* onClickSettingConfirmButton:  
+> * onClickSettingConfirmButton:  
 Confirm the changes in the setting tab.
 
 
@@ -195,11 +190,11 @@ Confirm the changes in the setting tab.
 Generate a meal plan (of all days) on click by ML.
 * onClickGenerateSingleML: <br/>
 Generate a meal plan (of a single days) on click by ML.
-* onClickSubmit: <br/>
+> * onClickSubmit: <br/>
 Save ml order.
-* onClickChangeNumOfDays: <br/>
+> * onClickChangeNumOfDays: <br/>
 Change number of days one wants to generate ML for.
-* onDragEnd: <br/>
+> * onDragEnd: <br/>
 Handle all drag-n`-drop actions.
 
 
@@ -213,7 +208,7 @@ Handle all drag-n`-drop actions.
 #### 1. user-service
 + > signUp : Call backend sign_up api, return result 
 + > signIn : Call backend sign_in api, return result  
-+ sign_out : Call backend sign_out api, return result 
++ > sign_out : Call backend sign_out api, return result 
 + > getUser : Call backend User api, return user
 
 #### 2. recipe-service
@@ -251,7 +246,7 @@ Handle all drag-n`-drop actions.
 #### 6. meal-planner
 + onClickGenerateML: Call backend api (generate ml recipes for all requested days), return result
 + onClickGenerateSingleML: Call backend api (generate ml recipes for a single day - three meals), return result
-+ onClickSubmit: Send data via backend api to save ml order.
++ > onClickSubmit: Send data via backend api to save ml order.
 
 
 ### Frontend relations
