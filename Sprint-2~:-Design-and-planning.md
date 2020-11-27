@@ -277,7 +277,8 @@ Handle all drag-n`-drop actions.
 
 # Implementation plan (tentative)
 Overview: <br/>
-![sprint_plan](https://user-images.githubusercontent.com/60267222/99095485-878a7200-2618-11eb-89ed-557d9e2cc22b.png)
+<img width="824" alt="Screen Shot 2020-11-28 at 5 21 58" src="https://user-images.githubusercontent.com/60267222/100482081-a4a36280-3139-11eb-9810-e39198713400.png">
+
 
 | Feature | Difficulties (1~5) | Times (days) | Sprint | Person | Comments | Implemented? |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | -- |
