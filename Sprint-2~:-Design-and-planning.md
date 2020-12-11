@@ -7,6 +7,10 @@ Rev 1.1 -- ~ Improved views, changed a few urls. <br/>
 Rev 1.2 -- ~ Modified controller schema accordingly. <br/>
 &emsp; &emsp; &emsp;&ensp; ~  Fixed frontend components, database schema, action-creators, frontend relations, progress of backend relations and implementation plan according to the changes. <br/>
 &emsp; &emsp; &emsp;&ensp; ~ Update progress. <br/>
+Rev 1.3 -- ~ Added a model (ConnectRecipeRating) and added a field to the database. <br/>
+&emsp; &emsp; &emsp;&ensp; ~ Remove implementing preview mode for edit. <br/>
+~ Update progress. <br/>
+
 
 # System architecture
 Major interfaces between components: <br/>
@@ -75,9 +79,7 @@ Major interfaces between components: <br/>
       > - Allows the user to edit a user-written recipe.
       > - Similar to the create page, except that the default values of all the editable components are the original recipe.
       > - By clicking on the 'Submit' button, the user can save the changes made.
-      - By clicking on the 'Cancel' button, the user can go back to the previous page visited.
-      - By clicking on the 'Preview' button, the user can preview how his/her input will appear on the screen.
-      - By clicking on the 'Delete' button, the user can delete the currently displayed recipe. The user will be redirected to the previous page.
+      > - By clicking on the 'Cancel' button, the user can go back to the previous page visited.
 
   7. `/user/:id` Display My page 
       > - Allows the user to edit his/her personal information and set default values for the prices.
@@ -187,9 +189,9 @@ Confirm the changes in the setting tab.
 
 
 #### 8. Meal-planner page
-* onClickGenerateML: <br/>
+> * onClickGenerateML: <br/>
 Generate a meal plan (of all days) on click by ML.
-* onClickGenerateSingleML: <br/>
+> * onClickGenerateSingleML: <br/>
 Generate a meal plan (of a single days) on click by ML.
 > * onClickSubmit: <br/>
 Save ml order.
@@ -219,12 +221,12 @@ Handle all drag-n`-drop actions.
 > + deleteRecipe: call backend api to delete a specific recipe
 > + getIngredients: call backend api to get all the ingredients
 > + getRandom: call backend api to get a random recipe
-+ post_liked_recipe : Call backend post recipe api, return result
-+ delete_liked_recipe : Call backend delete recipe api, return result 
+> + post_liked_recipe : Call backend post recipe api, return result
+> + delete_liked_recipe : Call backend delete recipe api, return result 
 + post_setting_price  : Call backend post User api, return result (set user default price)
 + edit_setting_price  : Call backend post User api, return result
-+ get_liked_recipe  : Call backend get recipe api, return recipe
-+ get_setting_price  : Call backend get User api, return user default price
+> + get_liked_recipe  : Call backend get recipe api, return recipe
+> + get_setting_price  : Call backend get User api, return user default price
 
 #### 3. comment-service
 > + getComments: call backend api to get list of comments
@@ -245,8 +247,8 @@ Handle all drag-n`-drop actions.
 + delete_ingredient : Call backend api (delete the data), return result
 
 #### 6. meal-planner
-+ onClickGenerateML: Call backend api (generate ml recipes for all requested days), return result
-+ onClickGenerateSingleML: Call backend api (generate ml recipes for a single day - three meals), return result
+> + onClickGenerateML: Call backend api (generate ml recipes for all requested days), return result
+> + onClickGenerateSingleML: Call backend api (generate ml recipes for a single day - three meals), return result
 + > onClickSubmit: Send data via backend api to save ml order.
 
 
@@ -284,13 +286,14 @@ Overview: <br/>
 | Feature | Difficulties (1~5) | Times (days) | Sprint | Person | Comments | Implemented? |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | -- |
 | Sign up and authentication | 1 | 5 | 2+4 | 김현수 + 김기덕 | Activate account upon signup, no access to certain pages without login...| ✅ |
+| Email verification | 3 | 3 | 3 | 김기덕 | |✅  |
 | Main page | 2 | 1 | 2 | 권지웅 | | ✅ |
 | Recipe list | 4 | 1 | 2 | 김훈 | | ✅ |
 | Create recipe | 4 |3| 2 | 김현수 | | ✅ | 
 | Edit recipe | 4 | 3 | 4 | 김현수 | | ✅ | 
 | Comment | 2 | 4 | 3 | 김기덕 | | ✅ |
 | Recipe detail | 3 | 1 | 2 | 김기덕 | | ✅ | 
-| Seed the database | 1 | 2 | 3+5 | 전체 | | 🚧 |
+| Seed the database | 1 | 2 | 3+5 | 전체 | | ✅ |
 | Crawl for ingredients | 3 | 1 | 4 |  김현수 | | ✅ |
 | (ML) Recommend article | 4 | 1 | 4 | 권지웅 | The frontend and backend must work well | ✅ |
 | My page | 4 | 5 | 4 | 김훈 | | ✅ |
